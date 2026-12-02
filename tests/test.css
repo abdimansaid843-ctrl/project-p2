@@ -1,0 +1,1421 @@
+
+/* =========================================
+   1. GLOBAL SETTINGS
+   ========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --header-background: #ce1515;
+    --page-background: #e20dbe;
+
+    --section-background: #3c5b75;
+    --card-background: #422c51;
+
+    --cyan: #00d9ff;
+    --dark-cyan: #00a9d6;
+    --green: #00ff88;
+
+    --white: #ffffff;
+    --light-text: #bdb5b5;
+    --dark-text: #222222;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 120px;
+}
+
+body {
+    font-family: "Rubik", sans-serif;
+
+    background: var(--page-background);
+    color: var(--white);
+
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* =========================================
+   2. NAVIGATION - LIQUID GLASS EFFECT
+   ========================================= */
+
+.site-header {
+    position: sticky;
+    top: 10px;
+    z-index: 1000;
+
+    width: 96%;
+    margin: 10px auto 35px;
+    padding: 15px 10px;
+
+    /* TRANSPARENT GLASS BACKGROUND */
+    background: rgba(39, 32, 32, 0.72);
+
+    /* GLASS BLUR */
+    backdrop-filter: blur(10px) saturate(300%);
+    -webkit-backdrop-filter: blur(10px) saturate(300%);
+
+    /* GLASS BORDER */
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 22px;
+
+    /* GLASS SHADOW AND REFLECTION */
+    box-shadow:
+        0 8px 30px rgba(0, 0, 0, 0.35),
+        inset 0 1px 1px rgba(255, 255, 255, 0.25),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.06);
+
+    overflow: hidden;
+}
+
+/* LIGHT REFLECTION ON TOP OF THE GLASS */
+
+.site-header::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 8%;
+    right: 8%;
+
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.8),
+        transparent
+    );
+
+    pointer-events: none;
+}
+
+
+/* =========================================
+   3. WEBSITE LOGO
+   ========================================= */
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    color: var(--cyan);
+
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 2px;
+
+    white-space: nowrap;
+
+    text-shadow:
+        0 0 5px rgba(0, 217, 255, 0.5),
+        0 0 15px rgba(0, 217, 255, 0.3);
+
+    transition: 0.3s;
+}
+
+.logo i {
+    font-size: 27px;
+}
+
+.logo:hover {
+    color: rgb(232, 10, 10);
+}
+
+
+/* =========================================
+   4. NAVIGATION MENU
+   ========================================= */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+
+    gap: 6px;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 8px 5px 12px;
+
+    /* HORIZONTAL SCROLLING */
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    white-space: nowrap;
+
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: var(--cyan) transparent;
+
+    -webkit-overflow-scrolling: touch;
+}
+
+/* CHROME SCROLLBAR */
+
+.nav-links::-webkit-scrollbar {
+    height: 4px;
+}
+
+.nav-links::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.nav-links::-webkit-scrollbar-thumb {
+    background: rgba(0, 217, 255, 0.7);
+    border-radius: 20px;
+}
+
+
+/* INDIVIDUAL NAVIGATION LINKS */
+
+.nav-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    flex-shrink: 0;
+
+    padding: 10px 12px;
+
+    color: rgba(255, 255, 255, 0.9);
+
+    font-size: 13px;
+    font-weight: 500;
+
+    border: 1px solid transparent;
+    border-radius: 20px;
+
+    transition: all 0.3s ease;
+}
+
+.nav-links a i {
+    font-size: 15px;
+}
+
+/* GLASS EFFECT WHEN HOVERING OVER A LINK */
+
+.nav-links a:hover {
+    color: white;
+
+    background: rgba(255, 255, 255, 0.15);
+
+    border-color: rgba(255, 255, 255, 0.2);
+
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.25),
+        0 3px 12px rgba(0, 0, 0, 0.2);
+}
+
+
+/* NAVIGATION SEPARATORS */
+
+.nav-divider {
+    flex-shrink: 0;
+
+    width: 1px;
+    height: 25px;
+
+    margin: 0 5px;
+
+    background: rgba(255, 255, 255, 0.3);
+}
+
+
+/* =========================================
+   5. ACCOUNT BUTTONS
+   ========================================= */
+
+.account-search {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    width: 100%;
+}
+
+.account-buttons {
+    display: flex;
+    flex-direction: column;
+
+    gap: 7px;
+    flex-shrink: 0;
+}
+
+.account-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    width: 85px;
+    padding: 8px 6px;
+
+    border-radius: 20px;
+
+    color: white;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    white-space: nowrap;
+
+    transition: 0.3s;
+}
+
+
+/* LOGIN BUTTON */
+
+.login-btn {
+    background: var(--dark-cyan);
+    border: 1px solid var(--dark-cyan);
+}
+
+.login-btn:hover {
+    background: #0086ad;
+    color: white;
+
+    box-shadow: 0 0 10px rgba(0, 217, 255, 0.3);
+}
+
+
+/* SIGN-UP BUTTON */
+
+.signup-btn {
+    background: rgba(0, 217, 255, 0.08);
+    border: 1px solid var(--cyan);
+}
+
+.signup-btn:hover {
+    background: var(--cyan);
+    color: var(--dark-text);
+}
+
+
+/* =========================================
+   6. SEARCH BAR
+   ========================================= */
+
+.search-form {
+    display: flex;
+    align-items: center;
+
+    gap: 7px;
+
+    width: 100%;
+    min-width: 0;
+}
+
+.search-form input {
+    width: 100%;
+    min-width: 0;
+
+    padding: 10px 13px;
+
+    background: rgba(255, 255, 255, 0.08);
+
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 20px;
+
+    color: white;
+
+    font-family: "Rubik", sans-serif;
+    font-size: 12px;
+
+    outline: none;
+
+    transition: 0.3s;
+}
+
+.search-form input::placeholder {
+    color: #c4bcbc;
+}
+
+.search-form input:focus {
+    border-color: var(--cyan);
+
+    box-shadow: 0 0 8px rgba(0, 217, 255, 0.25);
+}
+
+.search-form button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 10px 13px;
+
+    background: var(--dark-cyan);
+
+    border: 1px solid var(--dark-cyan);
+    border-radius: 20px;
+
+    color: white;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.search-form button:hover {
+    background: #0086ad;
+
+    box-shadow: 0 0 10px rgba(0, 217, 255, 0.35);
+}
+
+
+/* =========================================
+   7. INTRODUCTION CONTAINER
+   ========================================= */
+
+.introduction {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 35px;
+
+    width: 92%;
+    max-width: 1450px;
+    min-height: 390px;
+
+    margin: 35px auto;
+    padding: clamp(25px, 5vw, 60px);
+
+    background: var(--section-background);
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+
+    box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.30),
+        0 20px 45px rgba(0, 0, 0, 0.15);
+}
+
+
+/* INTRODUCTION TEXT */
+
+.intro-content {
+    max-width: 650px;
+}
+
+.intro-label {
+    display: inline-block;
+
+    margin-bottom: 20px;
+
+    color: var(--cyan);
+
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.intro-content h1 {
+    margin-bottom: 20px;
+
+    color: white;
+
+    font-size: clamp(32px, 5vw, 55px);
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+.intro-content h1 span {
+    display: block;
+    color: var(--cyan);
+}
+
+.intro-content p {
+    max-width: 550px;
+
+    margin-bottom: 25px;
+
+    color: var(--light-text);
+
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+
+/* INTRODUCTION BUTTONS */
+
+.intro-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.primary-button,
+.secondary-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 12px 20px;
+
+    border-radius: 25px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: 0.3s;
+}
+
+.primary-button {
+    background: var(--dark-cyan);
+    color: white;
+}
+
+.primary-button:hover {
+    background: var(--cyan);
+    color: var(--dark-text);
+
+    box-shadow: 0 0 15px rgba(0, 217, 255, 0.3);
+}
+
+.secondary-button {
+    background: transparent;
+
+    border: 1px solid var(--cyan);
+
+    color: var(--cyan);
+}
+
+.secondary-button:hover {
+    background: var(--cyan);
+    color: var(--dark-text);
+}
+
+
+/* =========================================
+   8. INTRODUCTION SIDE INFORMATION
+   ========================================= */
+
+.intro-side {
+    width: 280px;
+    min-width: 220px;
+
+    padding: 30px 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--card-background);
+
+    border: 1px solid rgba(0, 217, 255, 0.12);
+    border-radius: 18px;
+
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+
+    text-align: center;
+}
+
+.intro-icon {
+    margin-bottom: 15px;
+
+    color: var(--cyan);
+    font-size: 75px;
+
+    filter: drop-shadow(0 0 12px rgba(0, 217, 255, 0.5));
+}
+
+.intro-side h3 {
+    color: white;
+    font-size: 22px;
+    letter-spacing: 3px;
+}
+
+.intro-side p {
+    color: var(--light-text);
+    font-size: 13px;
+}
+
+.intro-decoration {
+    display: flex;
+    gap: 25px;
+
+    margin-top: 15px;
+
+    color: var(--cyan);
+    font-size: 25px;
+}
+
+
+/* =========================================
+   9. MAIN HOMEPAGE CONTAINERS
+   ========================================= */
+
+.homepage-section {
+    width: 92%;
+    max-width: 1450px;
+
+    margin: 40px auto;
+    padding: clamp(20px, 3vw, 32px);
+
+    background: var(--section-background);
+
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 18px;
+
+    box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.30),
+        0 20px 40px rgba(0, 0, 0, 0.12);
+}
+
+
+/* =========================================
+   10. SECTION HEADINGS
+   ========================================= */
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    margin-bottom: 25px;
+}
+
+.section-label {
+    display: inline-block;
+
+    margin-bottom: 10px;
+
+    color: var(--cyan);
+
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    margin-bottom: 8px;
+
+    color: white;
+    font-size: 26px;
+    font-weight: 600;
+}
+
+.section-heading p {
+    margin: 0;
+
+    color: var(--light-text);
+    font-size: 14px;
+}
+
+.view-all {
+    flex-shrink: 0;
+
+    color: var(--cyan);
+
+    font-size: 13px;
+    font-weight: 500;
+
+    transition: 0.3s;
+}
+
+.view-all:hover {
+    color: white;
+}
+
+
+/* =========================================
+   11. NEWS GRID
+   ========================================= */
+
+.news-grid {
+    display: grid;
+
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 260px), 1fr)
+    );
+
+    gap: 22px;
+}
+
+
+/* =========================================
+   12. NEWS CARDS
+   ========================================= */
+
+.news-card {
+    overflow: hidden;
+
+    background: var(--card-background);
+
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 15px;
+
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.20);
+
+    transition: all 0.3s ease;
+}
+
+.news-card:hover {
+    transform: translateY(-5px);
+
+    border-color: var(--green);
+
+    box-shadow:
+        0 0 10px rgba(0, 255, 136, 0.2),
+        0 0 25px rgba(0, 35, 100, 0.7),
+        0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+
+/* =========================================
+   13. NEWS IMAGES
+   ========================================= */
+
+.news-image {
+    position: relative;
+
+    width: 100%;
+    height: 200px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    background: #183744;
+
+    color: var(--cyan);
+    font-size: 65px;
+}
+
+.news-image-one {
+    background: linear-gradient(135deg, #193e4c, #292020);
+}
+
+.news-image-two {
+    background: linear-gradient(135deg, #44304c, #292020);
+}
+
+.news-image-three {
+    background: linear-gradient(135deg, #344d37, #292020);
+}
+
+.news-category {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+
+    padding: 6px 12px;
+
+    background: rgba(0, 0, 0, 0.75);
+
+    border-radius: 20px;
+
+    color: white;
+    font-size: 11px;
+}
+
+
+/* =========================================
+   14. NEWS INFORMATION
+   ========================================= */
+
+.news-info {
+    padding: 20px;
+}
+
+.news-date {
+    color: var(--cyan);
+    font-size: 12px;
+}
+
+.news-info h3 {
+    margin: 12px 0;
+
+    color: white;
+    font-size: 18px;
+}
+
+.news-info p {
+    min-height: 55px;
+
+    color: var(--light-text);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.news-info a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-top: 12px;
+
+    color: var(--cyan);
+    font-size: 13px;
+
+    transition: 0.3s;
+}
+
+.news-info a:hover {
+    color: white;
+}
+
+
+/* =========================================
+   15. GAME SUGGESTIONS - HORIZONTAL SCROLL
+   ========================================= */
+
+.games-section {
+    overflow: hidden;
+}
+
+.game-scroll {
+    display: flex;
+    gap: 20px;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 8px 5px 18px;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+
+    scrollbar-width: thin;
+    scrollbar-color: var(--cyan) #252020;
+
+    -webkit-overflow-scrolling: touch;
+}
+
+/* GAME SCROLLBAR */
+
+.game-scroll::-webkit-scrollbar {
+    height: 7px;
+}
+
+.game-scroll::-webkit-scrollbar-track {
+    background: #252020;
+    border-radius: 10px;
+}
+
+.game-scroll::-webkit-scrollbar-thumb {
+    background: var(--cyan);
+    border-radius: 10px;
+}
+
+
+/* =========================================
+   16. GAME CARDS
+   ========================================= */
+
+.game-card {
+    flex: 0 0 260px;
+
+    overflow: hidden;
+
+    background: var(--card-background);
+
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 15px;
+
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.20);
+
+    scroll-snap-align: start;
+
+    transition: all 0.3s ease;
+}
+
+.game-card:hover {
+    transform: translateY(-5px) scale(1.02);
+
+    border-color: var(--green);
+
+    box-shadow:
+        0 0 10px rgba(0, 255, 136, 0.2),
+        0 0 25px rgba(0, 35, 100, 0.7),
+        0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+
+/* =========================================
+   17. GAME ARTWORK AND IMAGES
+   ========================================= */
+
+.game-artwork {
+    position: relative;
+
+    width: 100%;
+    height: 170px;
+
+    overflow: hidden;
+
+    background: #252020;
+}
+
+.game-artwork img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.4s ease;
+}
+
+.game-card:hover .game-artwork img {
+    transform: scale(1.08);
+}
+
+.game-platform {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+
+    padding: 5px 10px;
+
+    background: rgba(0, 0, 0, 0.75);
+
+    border-radius: 20px;
+
+    color: white;
+    font-size: 10px;
+}
+
+
+/* =========================================
+   18. GAME INFORMATION
+   ========================================= */
+
+.game-info {
+    padding: 18px;
+}
+
+.game-category {
+    color: var(--cyan);
+
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.game-info h3 {
+    min-height: 25px;
+
+    margin: 12px 0;
+
+    color: white;
+    font-size: 17px;
+}
+
+.game-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-top: 15px;
+}
+
+.game-price {
+    color: var(--green);
+
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.game-footer a {
+    color: var(--cyan);
+    font-size: 25px;
+
+    transition: 0.3s;
+}
+
+.game-footer a:hover {
+    color: white;
+    transform: translateX(4px);
+}
+
+
+/* =========================================
+   19. GAME SCROLL HINT
+   ========================================= */
+
+.scroll-hint {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    margin-top: 15px;
+
+    color: var(--light-text);
+    font-size: 12px;
+}
+
+.scroll-hint i {
+    color: var(--cyan);
+    font-size: 17px;
+}
+
+
+/* =========================================
+   20. FAQ CONTAINER
+   ========================================= */
+
+.faq-container {
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+}
+
+.faq-item {
+    padding: 18px 20px;
+
+    background: var(--card-background);
+
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+    transition: 0.3s;
+}
+
+.faq-item:hover {
+    border-color: rgba(0, 217, 255, 0.4);
+}
+
+.faq-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    color: white;
+
+    font-size: 15px;
+    font-weight: 500;
+
+    cursor: pointer;
+    list-style: none;
+}
+
+/* REMOVE DEFAULT ARROW */
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+/* FAQ PLUS ICON */
+
+.faq-item summary i {
+    color: var(--cyan);
+    transition: transform 0.3s;
+}
+
+/* ROTATE ICON WHEN OPEN */
+
+.faq-item[open] summary i {
+    transform: rotate(45deg);
+}
+
+.faq-item p {
+    margin: 15px 0 0;
+
+    color: var(--light-text);
+
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   21. FOOTER
+   ========================================= */
+
+.site-footer {
+    margin-top: 60px;
+    padding: 45px 5% 20px;
+
+    background: var(--header-background);
+
+    border-top: 1px solid rgba(0, 217, 255, 0.2);
+
+    box-shadow: 0 -8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.footer-content {
+    display: grid;
+
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 190px), 1fr)
+    );
+
+    gap: 35px;
+
+    max-width: 1450px;
+    margin: 0 auto 35px;
+}
+
+
+/* =========================================
+   22. FOOTER BRAND
+   ========================================= */
+
+.footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-bottom: 15px;
+
+    color: var(--cyan);
+
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.footer-brand p {
+    max-width: 280px;
+
+    color: var(--light-text);
+
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   23. SOCIAL MEDIA ICONS
+   ========================================= */
+
+.social-icons {
+    display: flex;
+    gap: 12px;
+
+    margin-top: 20px;
+}
+
+.social-icons a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+
+    background: var(--card-background);
+
+    border: 1px solid rgba(0, 217, 255, 0.2);
+    border-radius: 50%;
+
+    color: var(--cyan);
+
+    font-size: 17px;
+
+    transition: 0.3s;
+}
+
+.social-icons a:hover {
+    background: var(--cyan);
+    color: var(--dark-text);
+
+    transform: translateY(-4px);
+}
+
+
+/* =========================================
+   24. FOOTER COLUMNS
+   ========================================= */
+
+.footer-column {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-column h3 {
+    margin-bottom: 8px;
+
+    color: white;
+    font-size: 16px;
+}
+
+.footer-column a {
+    color: var(--light-text);
+    font-size: 13px;
+
+    transition: 0.3s;
+}
+
+.footer-column a:hover {
+    color: var(--cyan);
+    transform: translateX(3px);
+}
+
+.footer-column p {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: var(--light-text);
+    font-size: 13px;
+}
+
+.footer-column p i {
+    color: var(--cyan);
+}
+
+
+/* =========================================
+   25. FOOTER COPYRIGHT
+   ========================================= */
+
+.footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    max-width: 1450px;
+
+    margin: 0 auto;
+    padding-top: 20px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-bottom p {
+    margin: 0;
+
+    color: var(--light-text);
+    font-size: 12px;
+}
+
+.footer-bottom i {
+    color: var(--cyan);
+}
+
+
+/* =========================================
+   26. RESPONSIVE DESIGN - TABLETS
+   ========================================= */
+
+@media (max-width: 991px) {
+
+    .site-header {
+        width: 94%;
+    }
+
+    .site-header .row {
+        row-gap: 12px;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .account-search {
+        justify-content: flex-start;
+    }
+
+    .nav-links {
+        margin-top: 5px;
+    }
+
+    .introduction {
+        gap: 20px;
+    }
+
+}
+
+
+/* =========================================
+   27. RESPONSIVE DESIGN - MOBILE
+   ========================================= */
+
+@media (max-width: 767px) {
+
+    /* MOBILE NAVIGATION */
+
+    .site-header {
+        top: 5px;
+
+        width: 96%;
+
+        margin: 5px auto 25px;
+        padding: 12px;
+
+        border-radius: 18px;
+    }
+
+    .site-header .row {
+        text-align: center;
+    }
+
+    .logo {
+        justify-content: center;
+        margin-bottom: 5px;
+    }
+
+    .nav-links {
+        gap: 5px;
+    }
+
+    .nav-links a {
+        padding: 9px 11px;
+        font-size: 12px;
+    }
+
+    .account-search {
+        justify-content: center;
+    }
+
+    .account-buttons {
+        flex-direction: row;
+    }
+
+    .account-btn {
+        width: auto;
+        padding: 9px 12px;
+    }
+
+    .search-form {
+        max-width: 300px;
+    }
+
+
+    /* MOBILE INTRODUCTION */
+
+    .introduction {
+        flex-direction: column;
+        align-items: stretch;
+
+        width: 94%;
+        padding: 25px;
+
+        text-align: center;
+    }
+
+    .intro-content {
+        max-width: 100%;
+    }
+
+    .intro-content p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .intro-buttons {
+        justify-content: center;
+    }
+
+    .intro-side {
+        width: 100%;
+        min-width: 0;
+    }
+
+
+    /* MOBILE SECTIONS */
+
+    .homepage-section {
+        width: 94%;
+        padding: 20px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .section-heading h2 {
+        font-size: 23px;
+    }
+
+    .view-all {
+        margin-top: 5px;
+    }
+
+
+    /* MOBILE GAME CARDS */
+
+    .game-card {
+        flex-basis: 230px;
+    }
+
+    .game-artwork {
+        height: 155px;
+    }
+
+
+    /* MOBILE FOOTER */
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+
+}
+
+
+/* =========================================
+   28. SMALL MOBILE SCREENS
+   ========================================= */
+
+@media (max-width: 400px) {
+
+    .introduction {
+        padding: 20px;
+    }
+
+    .intro-content h1 {
+        font-size: 30px;
+    }
+
+    .intro-buttons {
+        flex-direction: column;
+    }
+
+    .intro-buttons a {
+        justify-content: center;
+    }
+
+    .account-search {
+        flex-wrap: wrap;
+    }
+
+    .search-form {
+        max-width: 100%;
+    }
+
+    .game-card {
+        flex-basis: 210px;
+    }
+
+}

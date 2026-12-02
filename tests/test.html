@@ -1,0 +1,838 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GameHub - Home</title>
+
+    <!-- BOOTSTRAP -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- BOOTSTRAP ICONS -->
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    >
+
+    <!-- GOOGLE FONT -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- MAIN CSS -->
+    <link rel="stylesheet" href="test.css">
+
+</head>
+
+<body>
+
+    <!-- =========================================
+         NAVIGATION - LIQUID GLASS
+         ========================================= -->
+
+    <header class="site-header">
+
+        <div class="container-fluid">
+
+            <div class="row align-items-center">
+
+                <!-- WEBSITE LOGO -->
+                <div class="col-12 col-md-2">
+
+                    <a href="#home" class="logo">
+                        <i class="bi bi-controller"></i>
+                        GAMEHUB
+                    </a>
+
+                </div>
+
+
+                <!-- NAVIGATION LINKS -->
+                <div class="col-12 col-md-6">
+
+                    <nav class="nav-links" aria-label="Main navigation">
+
+                        <a href="#home">
+                            <i class="bi bi-house-door"></i>
+                            Home
+                        </a>
+
+                        <a href="#news">
+                            <i class="bi bi-newspaper"></i>
+                            News
+                        </a>
+
+                        <a href="#games">
+                            <i class="bi bi-controller"></i>
+                            Games
+                        </a>
+
+                        <!-- SHOPPING LINKS -->
+                        <span class="nav-divider"></span>
+
+                        <a href="shop.php">
+                            <i class="bi bi-bag"></i>
+                            Shop
+                        </a>
+
+                        <a href="cart.php">
+                            <i class="bi bi-cart3"></i>
+                            Cart
+                        </a>
+
+                        <a href="checkout.php">
+                            <i class="bi bi-credit-card"></i>
+                            Checkout
+                        </a>
+
+                        <!-- INFORMATION LINKS -->
+                        <span class="nav-divider"></span>
+
+                        <a href="#faq">
+                            <i class="bi bi-question-circle"></i>
+                            FAQ
+                        </a>
+
+                        <a href="#about">
+                            <i class="bi bi-info-circle"></i>
+                            About
+                        </a>
+
+                        <a href="#contact">
+                            <i class="bi bi-envelope"></i>
+                            Contact
+                        </a>
+
+                    </nav>
+
+                </div>
+
+
+                <!-- ACCOUNT AND SEARCH -->
+                <div class="col-12 col-md-4">
+
+                    <div class="account-search">
+
+                        <!-- LOGIN AND SIGN-UP BUTTONS -->
+                        <div class="account-buttons">
+
+                            <a href="login.php" class="account-btn login-btn">
+                                <i class="bi bi-person"></i>
+                                Login
+                            </a>
+
+                            <a href="signup.php" class="account-btn signup-btn">
+                                <i class="bi bi-person-plus"></i>
+                                Sign-up
+                            </a>
+
+                        </div>
+
+
+                        <!-- SEARCH BAR -->
+                        <form class="search-form" role="search" action="test.html" method="get">
+
+                            <label for="gameSearchInput" class="visually-hidden">
+                                Search games
+                            </label>
+
+                            <input
+                                type="search"
+                                id="gameSearchInput"
+                                name="q"
+                                placeholder="Search games..."
+                            >
+
+                            <button type="submit" aria-label="Search">
+                                <i class="bi bi-search"></i>
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================================
+         MAIN HOMEPAGE
+         ========================================= -->
+
+    <main>
+
+
+        <!-- =========================================
+             INTRODUCTION
+             ========================================= -->
+
+        <section class="introduction" id="home">
+
+            <!-- INTRODUCTION TEXT -->
+            <div class="intro-content">
+
+                <span class="intro-label">
+                    <i class="bi bi-controller"></i>
+                    WELCOME TO GAMEHUB
+                </span>
+
+                <h1>
+                    Discover your next
+                    <span>gaming adventure.</span>
+                </h1>
+
+                <p>
+                    Explore the latest games, discover gaming news,
+                    watch videos and find your next favourite game
+                    all in one place.
+                </p>
+
+                <!-- INTRODUCTION BUTTONS -->
+                <div class="intro-buttons">
+
+                    <a href="#games" class="primary-button">
+                        Explore Games
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+
+                    <a href="#news" class="secondary-button">
+                        Latest News
+                        <i class="bi bi-newspaper"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- INTRODUCTION SIDE INFORMATION -->
+            <div class="intro-side">
+
+                <div class="intro-icon">
+                    <i class="bi bi-controller"></i>
+                </div>
+
+                <h3>GAMEHUB</h3>
+
+                <p>
+                    Your gaming world starts here.
+                </p>
+
+                <div class="intro-decoration">
+                    <i class="bi bi-playstation"></i>
+                    <i class="bi bi-xbox"></i>
+                    <i class="bi bi-pc-display"></i>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================================
+             LATEST NEWS
+             ========================================= -->
+
+        <section class="homepage-section" id="news">
+
+            <!-- SECTION HEADING -->
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-label">
+                        <i class="bi bi-newspaper"></i>
+                        STAY UPDATED
+                    </span>
+
+                    <h2>Latest Gaming News</h2>
+
+                    <p>
+                        Discover the latest updates from the gaming world.
+                    </p>
+                </div>
+
+                <a href="#news" class="view-all">
+                    View all news
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+
+            </div>
+
+
+            <!-- NEWS CARDS -->
+            <div class="news-grid">
+
+
+                <!-- NEWS 1 -->
+                <article class="news-card">
+
+                    <div class="news-image news-image-one">
+
+                        <i class="bi bi-controller"></i>
+
+                        <span class="news-category">
+                            Gaming
+                        </span>
+
+                    </div>
+
+                    <div class="news-info">
+
+                        <span class="news-date">
+                            <i class="bi bi-calendar3"></i>
+                            Gaming updates
+                        </span>
+
+                        <h3>Latest Gaming Updates</h3>
+
+                        <p>
+                            Stay informed about new releases,
+                            updates and announcements.
+                        </p>
+
+                        <a href="#news">
+                            Read more
+                            <i class="bi bi-arrow-right"></i>
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- NEWS 2 -->
+                <article class="news-card">
+
+                    <div class="news-image news-image-two">
+
+                        <i class="bi bi-pc-display"></i>
+
+                        <span class="news-category">
+                            Technology
+                        </span>
+
+                    </div>
+
+                    <div class="news-info">
+
+                        <span class="news-date">
+                            <i class="bi bi-calendar3"></i>
+                            Technology updates
+                        </span>
+
+                        <h3>Gaming Technology</h3>
+
+                        <p>
+                            Discover new gaming hardware,
+                            technology and innovations.
+                        </p>
+
+                        <a href="#news">
+                            Read more
+                            <i class="bi bi-arrow-right"></i>
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- NEWS 3 -->
+                <article class="news-card">
+
+                    <div class="news-image news-image-three">
+
+                        <i class="bi bi-joystick"></i>
+
+                        <span class="news-category">
+                            Releases
+                        </span>
+
+                    </div>
+
+                    <div class="news-info">
+
+                        <span class="news-date">
+                            <i class="bi bi-calendar3"></i>
+                            Game releases
+                        </span>
+
+                        <h3>Upcoming Games</h3>
+
+                        <p>
+                            Find out which games are coming
+                            soon to your favourite platforms.
+                        </p>
+
+                        <a href="#news">
+                            Read more
+                            <i class="bi bi-arrow-right"></i>
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================================
+             GAME SUGGESTIONS
+             ========================================= -->
+
+        <section class="homepage-section games-section" id="games">
+
+            <!-- SECTION HEADING -->
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-label">
+                        <i class="bi bi-controller"></i>
+                        FIND YOUR NEXT GAME
+                    </span>
+
+                    <h2>Game Suggestions</h2>
+
+                    <p>
+                        Explore games selected for gaming enthusiasts.
+                    </p>
+                </div>
+
+                <a href="#games" class="view-all">
+                    View all games
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+
+            </div>
+
+
+            <!-- HORIZONTAL GAME SCROLL -->
+            <div class="game-scroll">
+
+
+                <!-- GAME 1 -->
+                <article class="game-card">
+
+                    <div class="game-artwork">
+                        <img src="Grand_Theft_Auto_VI.png" alt="Grand Theft Auto VI">
+
+                        <span class="game-platform">
+                            PS5 / Xbox / PC
+                        </span>
+                    </div>
+
+                    <div class="game-info">
+
+                        <span class="game-category">
+                            Action / Adventure
+                        </span>
+
+                        <h3>GTA VI</h3>
+
+                        <div class="game-footer">
+
+                            <span class="game-price">
+                                $79.99
+                            </span>
+
+                            <a href="#games" aria-label="View GTA VI">
+                                <i class="bi bi-arrow-right-circle"></i>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- GAME 2 -->
+                <article class="game-card">
+
+                    <div class="game-artwork">
+                        <img src="fh6.png" alt="Forza Horizon 6">
+
+                        <span class="game-platform">
+                            PS5 / Xbox / PC
+                        </span>
+                    </div>
+
+                    <div class="game-info">
+
+                        <span class="game-category">
+                            Racing
+                        </span>
+
+                        <h3>Forza Horizon 6</h3>
+
+                        <div class="game-footer">
+
+                            <span class="game-price">
+                                $69.99
+                            </span>
+
+                            <a href="#games" aria-label="View Forza Horizon 6">
+                                <i class="bi bi-arrow-right-circle"></i>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- GAME 3 -->
+                <article class="game-card">
+
+                    <div class="game-artwork">
+                        <img src="RER.png" alt="Resident Evil Requiem">
+
+                        <span class="game-platform">
+                            PS5 / Xbox / PC
+                        </span>
+                    </div>
+
+                    <div class="game-info">
+
+                        <span class="game-category">
+                            Horror
+                        </span>
+
+                        <h3>Resident Evil Requiem</h3>
+
+                        <div class="game-footer">
+
+                            <span class="game-price">
+                                $79.99
+                            </span>
+
+                            <a href="#games" aria-label="View Resident Evil Requiem">
+                                <i class="bi bi-arrow-right-circle"></i>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- GAME 4 -->
+                <article class="game-card">
+
+                    <div class="game-artwork">
+                        <img src="MW4.png" alt="Modern Warfare 4">
+
+                        <span class="game-platform">
+                            PS5 / Xbox / PC
+                        </span>
+                    </div>
+
+                    <div class="game-info">
+
+                        <span class="game-category">
+                            Action / FPS
+                        </span>
+
+                        <h3>Call of Duty</h3>
+
+                        <div class="game-footer">
+
+                            <span class="game-price">
+                                $34.99
+                            </span>
+
+                            <a href="#games" aria-label="View Call of Duty">
+                                <i class="bi bi-arrow-right-circle"></i>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- GAME 5 -->
+                <article class="game-card">
+
+                    <div class="game-artwork">
+                        <img src="ER.png" alt="Elden Ring">
+
+                        <span class="game-platform">
+                            PS5 / Xbox / PC
+                        </span>
+                    </div>
+
+                    <div class="game-info">
+
+                        <span class="game-category">
+                            RPG
+                        </span>
+
+                        <h3>Elden Ring</h3>
+
+                        <div class="game-footer">
+
+                            <span class="game-price">
+                                $59.99
+                            </span>
+
+                            <a href="#games" aria-label="View Elden Ring">
+                                <i class="bi bi-arrow-right-circle"></i>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+            </div>
+
+
+            <!-- GAME SCROLL INFORMATION -->
+            <div class="scroll-hint">
+                <i class="bi bi-arrow-left-right"></i>
+                Scroll sideways to discover more games
+            </div>
+
+        </section>
+
+
+        <!-- =========================================
+             FAQ
+             ========================================= -->
+
+        <section class="homepage-section faq-section" id="faq">
+
+            <!-- SECTION HEADING -->
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-label">
+                        <i class="bi bi-question-circle"></i>
+                        NEED HELP?
+                    </span>
+
+                    <h2>Frequently Asked Questions</h2>
+
+                    <p>
+                        Find answers to some common questions.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- FAQ QUESTIONS -->
+            <div class="faq-container">
+
+
+                <!-- FAQ 1 -->
+                <details class="faq-item">
+
+                    <summary>
+                        What is GameHub?
+                        <i class="bi bi-plus-lg"></i>
+                    </summary>
+
+                    <p>
+                        GameHub is a gaming website where visitors can
+                        discover games, read gaming news and explore
+                        gaming content.
+                    </p>
+
+                </details>
+
+
+                <!-- FAQ 2 -->
+                <details class="faq-item">
+
+                    <summary>
+                        Can I discover new games on GameHub?
+                        <i class="bi bi-plus-lg"></i>
+                    </summary>
+
+                    <p>
+                        Yes! You can explore our game suggestions and
+                        discover different games across multiple platforms.
+                    </p>
+
+                </details>
+
+
+                <!-- FAQ 3 -->
+                <details class="faq-item">
+
+                    <summary>
+                        Can I watch gaming videos?
+                        <i class="bi bi-plus-lg"></i>
+                    </summary>
+
+                    <p>
+                        GameHub will provide gaming videos, trailers
+                        and gameplay content.
+                    </p>
+
+                </details>
+
+
+                <!-- FAQ 4 -->
+                <details class="faq-item">
+
+                    <summary>
+                        Do I need an account?
+                        <i class="bi bi-plus-lg"></i>
+                    </summary>
+
+                    <p>
+                        You can explore the homepage without an account.
+                        Some additional features may require registration.
+                    </p>
+
+                </details>
+
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- =========================================
+         FOOTER
+         ========================================= -->
+
+    <footer class="site-footer" id="about">
+
+        <div class="footer-content">
+
+
+            <!-- FOOTER BRAND -->
+            <div class="footer-brand">
+
+                <a href="#home" class="footer-logo">
+                    <i class="bi bi-controller"></i>
+                    GAMEHUB
+                </a>
+
+                <p>
+                    Your gaming world starts here.
+                    Discover games, gaming news and more.
+                </p>
+
+                <!-- SOCIAL MEDIA LINKS -->
+                <div class="social-icons">
+
+                    <a href="#" aria-label="Discord">
+                        <i class="bi bi-discord"></i>
+                    </a>
+
+                    <a href="#" aria-label="Instagram">
+                        <i class="bi bi-instagram"></i>
+                    </a>
+
+                    <a href="#" aria-label="YouTube">
+                        <i class="bi bi-youtube"></i>
+                    </a>
+
+                    <a href="#" aria-label="Twitter">
+                        <i class="bi bi-twitter-x"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- QUICK LINKS -->
+            <div class="footer-column">
+
+                <h3>Quick Links</h3>
+
+                <a href="#home">Home</a>
+                <a href="#news">Latest News</a>
+                <a href="#games">Games</a>
+                <a href="#faq">FAQ</a>
+
+            </div>
+
+
+            <!-- INFORMATION -->
+            <div class="footer-column">
+
+                <h3>Information</h3>
+
+                <a href="#about">About Us</a>
+                <a href="#contact">Contact</a>
+                <a href="#faq">Help Centre</a>
+                <a href="#about">Privacy Policy</a>
+
+            </div>
+
+
+            <!-- CONTACT -->
+            <div class="footer-column" id="contact">
+
+                <h3>Contact</h3>
+
+                <p>
+                    <i class="bi bi-envelope"></i>
+                    support@gamehub.com
+                </p>
+
+                <p>
+                    <i class="bi bi-globe"></i>
+                    GameHub Gaming Platform
+                </p>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- COPYRIGHT -->
+        <div class="footer-bottom">
+
+            <p>
+                &copy; 2026 GameHub. All rights reserved.
+            </p>
+
+            <p>
+                Made for gamers
+                <i class="bi bi-controller"></i>
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- BOOTSTRAP JAVASCRIPT -->
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+</body>
+
+</html>
