@@ -48,7 +48,7 @@ html {
 body {
     font-family: "Rubik", sans-serif;
 
-    /* Dark background with soft orange glows in the corners */
+    /* Dark background with soft orange glows in the corners (animated below to match page theme) */
     background:
         radial-gradient(900px circle at 12% -5%, rgba(255, 122, 26, 0.14), transparent 55%),
         radial-gradient(900px circle at 88% 8%, rgba(255, 201, 60, 0.08), transparent 55%),
@@ -57,6 +57,38 @@ body {
     color: var(--white);
 
     min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* ANIMATED PAGE BACKGROUND GLOW (orange/gold theme to match games page) */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    inset: -10%;
+    pointer-events: none;
+    z-index: -3;
+}
+
+body::before {
+    background:
+        radial-gradient(650px circle at 12% 15%, rgba(255, 122, 26, 0.18), transparent 60%),
+        radial-gradient(520px circle at 85% 20%, rgba(255, 201, 60, 0.12), transparent 62%),
+        radial-gradient(420px circle at 75% 80%, rgba(255, 122, 26, 0.10), transparent 65%);
+    filter: blur(12px);
+    opacity: 0.35;
+    animation: page-glow-drift 14s ease-in-out infinite;
+}
+
+body::after {
+    background:
+        radial-gradient(520px circle at 25% 75%, rgba(255, 201, 60, 0.10), transparent 62%),
+        radial-gradient(460px circle at 70% 65%, rgba(255, 122, 26, 0.12), transparent 64%);
+    filter: blur(18px);
+    opacity: 0.2;
+    animation: page-glow-pulse 9s ease-in-out infinite;
+    animation-delay: -2.5s;
 }
 
 a {
@@ -129,27 +161,39 @@ a {
     align-items: center;
     gap: 8px;
 
-    color: var(--accent);   /* ORANGE logo instead of cyan */
-
     font-size: 24px;
     font-weight: 700;
     letter-spacing: 2px;
 
     white-space: nowrap;
 
+    /* ANIMATED GRADIENT LOGO (moves continuously) */
+    background: linear-gradient(90deg, #ff7a1a 0%, #ffc93c 50%, #ff7a1a 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+
     text-shadow:
         0 0 5px rgba(255, 122, 26, 0.5),
         0 0 15px rgba(255, 122, 26, 0.3);
 
-    transition: 0.3s;
+    animation: logo-gradient-shift 4s linear infinite;
+    transition: text-shadow 0.3s ease;
 }
 
 .logo i {
     font-size: 27px;
+    color: inherit; /* keeps icon inside the animated gradient text */
 }
 
+/* OPPOSITE GRADIENT ON HOVER */
 .logo:hover {
-    color: var(--gold);     /* turns gold on hover */
+    background-image: linear-gradient(90deg, #ffc93c 0%, #ff7a1a 50%, #ffc93c 100%);
+    text-shadow:
+        0 0 8px rgba(255, 201, 60, 0.35),
+        0 0 16px rgba(255, 122, 26, 0.25);
 }
 
 
@@ -412,6 +456,8 @@ a {
     box-shadow:
         0 10px 25px rgba(0, 0, 0, 0.30),
         0 20px 40px rgba(0, 0, 0, 0.12);
+    position: relative; /* needed for animated neon edge glow */
+    isolation: isolate;
 }
 
 .section-heading {
@@ -523,6 +569,7 @@ a {
         inset 0 -1px 1px rgba(255, 255, 255, 0.06);
 
     overflow: visible;   /* dropdown menus must escape the panel */
+    isolation: isolate; /* needed for animated neon edge glow */
 }
 
 /* LIGHT REFLECTION ON TOP OF THE GLASS (same as nav) */
@@ -987,7 +1034,7 @@ a {
    ========================================= */
 
 .game-card {
-    overflow: hidden;
+    overflow: visible; /* changed to visible so neon glow can show around the card */
 
     background: var(--card-background);
 
@@ -997,6 +1044,8 @@ a {
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.20);
 
     transition: all 0.3s ease;
+    position: relative; /* needed for animated neon edge glow */
+    isolation: isolate;
 }
 
 /* ORANGE GLOW + LIFT WHEN HOVERING A CARD */
@@ -1028,6 +1077,7 @@ a {
     height: 190px;
 
     overflow: hidden;
+    border-radius: 15px 15px 0 0; /* keeps artwork corners rounded after card overflow change */
 
     background: #1a1e29;
 }
@@ -1417,4 +1467,190 @@ a {
         grid-template-columns: 1fr;
     }
 
+}
+
+/* ANIMATED BACKGROUND GLOW MOVEMENT */
+@keyframes page-glow-drift {
+    0%, 100% {
+        transform: translate3d(0, 0, 0) scale(1);
+        opacity: 0.28;
+    }
+    35% {
+        transform: translate3d(-2%, 1%, 0) scale(1.03);
+        opacity: 0.42;
+    }
+    65% {
+        transform: translate3d(2%, -1.5%, 0) scale(1.05);
+        opacity: 0.34;
+    }
+}
+
+@keyframes page-glow-pulse {
+    0%, 100% {
+        opacity: 0.14;
+        transform: scale(0.98);
+    }
+    45% {
+        opacity: 0.3;
+        transform: scale(1.04);
+    }
+    75% {
+        opacity: 0.2;
+        transform: scale(1.01);
+    }
+}
+/* =========================================
+   26. ANIMATED NEON EDGE GLOW (matches page orange/gold theme)
+   ========================================= */
+
+@property --neon-angle {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+}
+
+.homepage-section::before,
+.game-card::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    padding: 2px;
+    background:
+        conic-gradient(
+            from var(--neon-angle),
+            rgba(255, 122, 26, 0.04) 0%,
+            rgba(255, 122, 26, 0.10) 12%,
+            rgba(255, 122, 26, 0.95) 18%,
+            rgba(255, 201, 60, 0.60) 24%,
+            rgba(255, 122, 26, 0.08) 32%,
+            rgba(255, 122, 26, 0.03) 55%,
+            rgba(255, 122, 26, 0.85) 72%,
+            rgba(255, 122, 26, 0.05) 100%
+        );
+    -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0.45;
+    filter: blur(0.3px) drop-shadow(0 0 6px rgba(255, 122, 26, 0.35));
+    animation:
+        neon-spin 8s linear infinite,
+        neon-pulse 4.8s ease-in-out infinite;
+}
+
+/* Outer glow layer (soft halo that grows/shrinks) */
+.homepage-section::after,
+.game-card::after {
+    content: "";
+    position: absolute;
+    inset: -10px;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: -2;
+    background:
+        radial-gradient(120% 120% at 20% 20%, rgba(255, 122, 26, 0.18), transparent 55%),
+        radial-gradient(120% 120% at 80% 80%, rgba(255, 201, 60, 0.10), transparent 60%);
+    filter: blur(16px);
+    opacity: 0.25;
+    animation: neon-breathe 5.5s ease-in-out infinite;
+}
+
+/* Filter panel keeps its existing ::before reflection line, so neon border uses ::after */
+.filter-panel::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    padding: 2px;
+    background:
+        conic-gradient(
+            from var(--neon-angle),
+            rgba(255, 122, 26, 0.04) 0%,
+            rgba(255, 122, 26, 0.10) 12%,
+            rgba(255, 122, 26, 0.95) 18%,
+            rgba(255, 201, 60, 0.60) 24%,
+            rgba(255, 122, 26, 0.08) 32%,
+            rgba(255, 122, 26, 0.03) 55%,
+            rgba(255, 122, 26, 0.85) 72%,
+            rgba(255, 122, 26, 0.05) 100%
+        );
+    -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0.45;
+    filter: blur(0.3px) drop-shadow(0 0 6px rgba(255, 122, 26, 0.35));
+    animation:
+        neon-spin 9.5s linear infinite,
+        neon-pulse 5.2s ease-in-out infinite;
+}
+
+/* Slightly different timing so it feels organic/random */
+.game-card::before { animation-duration: 7.2s, 4.1s; animation-delay: -3s, -2.2s; }
+.game-card::after { animation-duration: 5.4s; animation-delay: -0.8s; }
+.filter-panel { box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35), 0 0 18px rgba(255, 122, 26, 0.08), inset 0 1px 1px rgba(255, 255, 255, 0.25), inset 0 -1px 1px rgba(255, 255, 255, 0.06); }
+
+.game-card:hover::before {
+    opacity: 0.8;
+    filter: blur(0.2px) drop-shadow(0 0 10px rgba(255, 122, 26, 0.55));
+}
+
+.game-card:hover::after {
+    opacity: 0.45;
+}
+
+@keyframes neon-spin {
+    to { --neon-angle: 360deg; }
+}
+
+@keyframes neon-pulse {
+    0%, 100% {
+        opacity: 0.25;
+        filter: blur(0.4px) drop-shadow(0 0 4px rgba(255, 122, 26, 0.22));
+    }
+    35% {
+        opacity: 0.55;
+        filter: blur(0.2px) drop-shadow(0 0 8px rgba(255, 122, 26, 0.42));
+    }
+    50% {
+        opacity: 0.35;
+        filter: blur(0.35px) drop-shadow(0 0 5px rgba(255, 122, 26, 0.28));
+    }
+    72% {
+        opacity: 0.82;
+        filter: blur(0.15px) drop-shadow(0 0 12px rgba(255, 122, 26, 0.6));
+    }
+}
+
+@keyframes neon-breathe {
+    0%, 100% {
+        opacity: 0.16;
+        transform: scale(0.995);
+    }
+    40% {
+        opacity: 0.35;
+        transform: scale(1.01);
+    }
+    70% {
+        opacity: 0.52;
+        transform: scale(1.015);
+    }
+}
+/* LOGO GRADIENT ANIMATION */
+@keyframes logo-gradient-shift {
+    0% { background-position: 0% center; }
+    100% { background-position: 200% center; }
 }

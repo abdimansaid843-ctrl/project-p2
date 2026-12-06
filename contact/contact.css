@@ -38,9 +38,41 @@ html {
 
 body {
     font-family: "Rubik", sans-serif;
-    background: var(--page-background);
+    background: var(--page-background); /* base page color (purple/blue theme) */
     color: var(--white);
     min-height: 100vh;
+    position: relative; /* needed for animated background layers */
+    overflow-x: hidden;
+}
+
+/* ANIMATED PAGE BACKGROUND GLOW (purple/blue theme to match contact page) */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    inset: -10%;
+    pointer-events: none;
+    z-index: -3;
+}
+
+body::before {
+    background:
+        radial-gradient(650px circle at 12% 15%, rgba(168, 85, 247, 0.18), transparent 60%),
+        radial-gradient(520px circle at 85% 20%, rgba(56, 189, 248, 0.12), transparent 62%),
+        radial-gradient(420px circle at 75% 80%, rgba(124, 58, 237, 0.12), transparent 65%);
+    filter: blur(12px);
+    opacity: 0.35;
+    animation: page-glow-drift 14s ease-in-out infinite;
+}
+
+body::after {
+    background:
+        radial-gradient(520px circle at 25% 75%, rgba(56, 189, 248, 0.10), transparent 62%),
+        radial-gradient(460px circle at 70% 65%, rgba(168, 85, 247, 0.12), transparent 64%);
+    filter: blur(18px);
+    opacity: 0.2;
+    animation: page-glow-pulse 9s ease-in-out infinite;
+    animation-delay: -2.5s;
 }
 
 a {
@@ -113,27 +145,39 @@ select {
     align-items: center;
     gap: 8px;
 
-    color: var(--blue);
-
     font-size: 24px;
     font-weight: 700;
     letter-spacing: 2px;
 
     white-space: nowrap;
 
+    /* ANIMATED GRADIENT LOGO (moves continuously) */
+    background: linear-gradient(90deg, #38bdf8 0%, #a855f7 50%, #38bdf8 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+
     text-shadow:
         0 0 5px rgba(56, 189, 248, 0.5),
         0 0 15px rgba(56, 189, 248, 0.3);
 
-    transition: 0.3s;
+    animation: logo-gradient-shift 4s linear infinite;
+    transition: text-shadow 0.3s ease;
 }
 
 .logo i {
     font-size: 27px;
+    color: inherit; /* keeps icon inside the animated gradient text */
 }
 
+/* OPPOSITE GRADIENT ON HOVER */
 .logo:hover {
-    color: var(--purple);
+    background-image: linear-gradient(90deg, #a855f7 0%, #38bdf8 50%, #a855f7 100%);
+    text-shadow:
+        0 0 8px rgba(168, 85, 247, 0.35),
+        0 0 16px rgba(56, 189, 248, 0.25);
 }
 
 
@@ -1322,4 +1366,159 @@ select {
         padding: 35px 15px;
     }
 
+}
+
+/* ANIMATED BACKGROUND GLOW MOVEMENT */
+@keyframes page-glow-drift {
+    0%, 100% {
+        transform: translate3d(0, 0, 0) scale(1);
+        opacity: 0.28;
+    }
+    35% {
+        transform: translate3d(-2%, 1%, 0) scale(1.03);
+        opacity: 0.42;
+    }
+    65% {
+        transform: translate3d(2%, -1.5%, 0) scale(1.05);
+        opacity: 0.34;
+    }
+}
+
+@keyframes page-glow-pulse {
+    0%, 100% {
+        opacity: 0.14;
+        transform: scale(0.98);
+    }
+    45% {
+        opacity: 0.3;
+        transform: scale(1.04);
+    }
+    75% {
+        opacity: 0.2;
+        transform: scale(1.01);
+    }
+}
+/* =========================================
+   26. ANIMATED NEON EDGE GLOW (matches contact purple/blue theme)
+   ========================================= */
+
+@property --neon-angle {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+}
+
+.contact-hero::before,
+.contact-card::before,
+.contact-form-container::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    padding: 2px;
+    background:
+        conic-gradient(
+            from var(--neon-angle),
+            rgba(168, 85, 247, 0.04) 0%,
+            rgba(168, 85, 247, 0.10) 12%,
+            rgba(168, 85, 247, 0.95) 18%,
+            rgba(56, 189, 248, 0.60) 24%,
+            rgba(168, 85, 247, 0.08) 32%,
+            rgba(168, 85, 247, 0.03) 55%,
+            rgba(56, 189, 248, 0.80) 72%,
+            rgba(168, 85, 247, 0.05) 100%
+        );
+    -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0.45;
+    filter: blur(0.3px) drop-shadow(0 0 6px rgba(168, 85, 247, 0.35));
+    animation:
+        neon-spin 8s linear infinite,
+        neon-pulse 4.8s ease-in-out infinite;
+}
+
+/* Outer glow layer (soft halo that grows/shrinks) */
+.contact-hero::after,
+.contact-card::after,
+.contact-form-container::after {
+    content: "";
+    position: absolute;
+    inset: -10px;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: -2;
+    background:
+        radial-gradient(120% 120% at 20% 20%, rgba(168, 85, 247, 0.18), transparent 55%),
+        radial-gradient(120% 120% at 80% 80%, rgba(56, 189, 248, 0.12), transparent 60%);
+    filter: blur(16px);
+    opacity: 0.25;
+    animation: neon-breathe 5.5s ease-in-out infinite;
+}
+
+/* Slightly different timing so it feels organic/random */
+.contact-card::before { animation-duration: 7.2s, 4.1s; animation-delay: -2s, -1s; }
+.contact-form-container::before { animation-duration: 9.5s, 5.2s; animation-delay: -3s, -1.5s; }
+.contact-card::after { animation-duration: 5.2s; animation-delay: -1.2s; }
+.contact-form-container::after { animation-duration: 6.4s; animation-delay: -0.8s; }
+
+.contact-card:hover::before,
+.contact-form-container:hover::before {
+    opacity: 0.8;
+    filter: blur(0.2px) drop-shadow(0 0 10px rgba(168, 85, 247, 0.55));
+}
+
+.contact-card:hover::after,
+.contact-form-container:hover::after {
+    opacity: 0.45;
+}
+
+@keyframes neon-spin {
+    to { --neon-angle: 360deg; }
+}
+
+@keyframes neon-pulse {
+    0%, 100% {
+        opacity: 0.25;
+        filter: blur(0.4px) drop-shadow(0 0 4px rgba(168, 85, 247, 0.22));
+    }
+    35% {
+        opacity: 0.55;
+        filter: blur(0.2px) drop-shadow(0 0 8px rgba(168, 85, 247, 0.42));
+    }
+    50% {
+        opacity: 0.35;
+        filter: blur(0.35px) drop-shadow(0 0 5px rgba(168, 85, 247, 0.28));
+    }
+    72% {
+        opacity: 0.82;
+        filter: blur(0.15px) drop-shadow(0 0 12px rgba(56, 189, 248, 0.45));
+    }
+}
+
+@keyframes neon-breathe {
+    0%, 100% {
+        opacity: 0.16;
+        transform: scale(0.995);
+    }
+    40% {
+        opacity: 0.35;
+        transform: scale(1.01);
+    }
+    70% {
+        opacity: 0.52;
+        transform: scale(1.015);
+    }
+}
+/* LOGO GRADIENT ANIMATION */
+@keyframes logo-gradient-shift {
+    0% { background-position: 0% center; }
+    100% { background-position: 200% center; }
 }
