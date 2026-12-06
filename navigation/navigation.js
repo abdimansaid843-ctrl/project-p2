@@ -3,7 +3,7 @@
 
 const navigationContainer = document.getElementById("navigation");
 
-fetch("components/index.html")
+fetch("../navigation/index.html")
 
     .then(response => {
 
