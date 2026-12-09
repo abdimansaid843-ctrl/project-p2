@@ -1,0 +1,394 @@
+
+/* =========================================
+   ARTICLE PAGES
+   Built on top of ../news homepage/news.css
+   (same tokens, header, footer and buttons)
+   ========================================= */
+
+
+/* -----------------------------------------
+   1. PAGE WRAPPER
+   ----------------------------------------- */
+
+.article-page {
+    width: 92%;
+    max-width: 1000px;
+
+    margin: 40px auto;
+}
+
+
+/* -----------------------------------------
+   2. BACK LINK
+   ----------------------------------------- */
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-bottom: 22px;
+
+    color: var(--red);
+    font-size: 13px;
+    font-weight: 500;
+
+    transition: 0.3s;
+}
+
+.back-link:hover { color: white; }
+
+.back-link i { transition: transform 0.3s ease; }
+.back-link:hover i { transform: translateX(-4px); }
+
+
+/* -----------------------------------------
+   3. ARTICLE HEADER PANEL
+   ----------------------------------------- */
+
+.article-header {
+    background: var(--section-background);
+
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 18px;
+
+    box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.30),
+        0 20px 40px rgba(0, 0, 0, 0.12);
+
+    overflow: hidden;
+
+    position: relative;
+    isolation: isolate;
+}
+
+/* COLOURED TOP EDGE */
+.article-header::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+
+    background: linear-gradient(90deg, var(--red), var(--white), var(--red));
+    background-size: 200% auto;
+    animation: article-sweep 4s linear infinite;
+
+    z-index: 2;
+}
+
+@keyframes article-sweep {
+    0%   { background-position: 0% center; }
+    100% { background-position: 200% center; }
+}
+
+.article-header-inner {
+    padding: clamp(22px, 4vw, 42px);
+}
+
+.article-category {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 7px 15px;
+
+    background: rgba(255, 59, 79, 0.08);
+    border: 1px solid rgba(255, 59, 79, 0.45);
+    border-radius: 20px;
+
+    color: var(--red);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.article-header h1 {
+    margin: 20px 0 16px;
+
+    color: white;
+    font-size: clamp(26px, 4vw, 42px);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.article-lead {
+    color: var(--light-text);
+    font-size: clamp(15px, 1.6vw, 17px);
+    line-height: 1.75;
+}
+
+
+/* -----------------------------------------
+   4. HERO VISUAL
+   ----------------------------------------- */
+
+.article-hero {
+    position: relative;
+
+    height: clamp(220px, 34vw, 380px);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    background: linear-gradient(135deg, #36556A, #14162A);
+
+    color: var(--red);
+    font-size: clamp(70px, 12vw, 130px);
+}
+
+/* REAL PHOTO: fills the hero */
+.article-hero img {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center 35%;
+}
+
+/* SCRIM: soft darkening top and bottom for depth */
+.article-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+
+    background: linear-gradient(
+        180deg,
+        rgba(0, 0, 0, 0.45) 0%,
+        rgba(0, 0, 0, 0.05) 40%,
+        rgba(0, 0, 0, 0.10) 60%,
+        rgba(0, 0, 0, 0.50) 100%
+    );
+
+    pointer-events: none;
+}
+
+.hero-two   { background: linear-gradient(135deg, #445A73, #14162A); }
+.hero-three { background: linear-gradient(135deg, #3E5F5A, #14162A); }
+.hero-four  { background: linear-gradient(135deg, #55446A, #14162A); }
+.hero-five  { background: linear-gradient(135deg, #6A4455, #14162A); }
+.hero-six   { background: linear-gradient(135deg, #5A6A44, #14162A); }
+
+
+/* -----------------------------------------
+   5. ARTICLE META BAR
+   ----------------------------------------- */
+
+.article-meta {
+    display: flex;
+    align-items: center;
+
+    flex-wrap: wrap;
+    gap: 16px;
+
+    padding: 18px clamp(22px, 4vw, 42px);
+
+    background: rgba(0, 0, 0, 0.22);
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+
+/* -----------------------------------------
+   6. ARTICLE BODY
+   ----------------------------------------- */
+
+.article-body {
+    background: var(--section-background);
+
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-top: none;
+    border-radius: 0 0 18px 18px;
+
+    padding: clamp(22px, 4vw, 42px);
+}
+
+.article-body p {
+    margin-bottom: 20px;
+
+    color: var(--light-text);
+    font-size: 15px;
+    line-height: 1.85;
+}
+
+.article-body h2 {
+    margin: 34px 0 16px;
+
+    color: white;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.article-body h2 i {
+    margin-right: 9px;
+    color: var(--red);
+}
+
+/* HIGHLIGHTED QUOTE */
+.article-body blockquote {
+    margin: 30px 0;
+    padding: 22px 26px;
+
+    background: rgba(255, 59, 79, 0.06);
+    border-left: 3px solid var(--red);
+    border-radius: 0 12px 12px 0;
+
+    color: var(--white);
+    font-size: 16px;
+    font-style: italic;
+    line-height: 1.7;
+}
+
+.article-body blockquote footer {
+    margin-top: 10px;
+
+    color: var(--red);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 500;
+}
+
+/* BULLET LIST */
+.article-body ul {
+    margin: 0 0 22px;
+    padding-left: 22px;
+}
+
+.article-body li {
+    margin-bottom: 10px;
+
+    color: var(--light-text);
+    font-size: 15px;
+    line-height: 1.75;
+}
+
+.article-body li::marker { color: var(--red); }
+
+
+/* -----------------------------------------
+   7. ARTICLE TAGS
+   ----------------------------------------- */
+
+.article-tags {
+    display: flex;
+    align-items: center;
+
+    flex-wrap: wrap;
+    gap: 9px;
+
+    margin-top: 34px;
+    padding-top: 24px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.article-tags span:first-child {
+    color: var(--red);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+}
+
+.tag {
+    padding: 7px 14px;
+
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 20px;
+
+    color: var(--light-text);
+    font-size: 12px;
+}
+
+
+/* -----------------------------------------
+   8. PREVIOUS / NEXT ARTICLE
+   ----------------------------------------- */
+
+.article-nav {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+
+    gap: 16px;
+
+    margin-top: 26px;
+}
+
+.article-nav a {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    padding: 20px 22px;
+
+    background: var(--card-background);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 15px;
+
+    transition: 0.3s;
+}
+
+.article-nav a:hover {
+    border-color: rgba(255, 59, 79, 0.45);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+}
+
+.article-nav a.next { text-align: right; }
+
+.article-nav small {
+    color: var(--red);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.article-nav strong {
+    color: white;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.45;
+}
+
+
+/* -----------------------------------------
+   9. BACK TO ALL NEWS BUTTON
+   ----------------------------------------- */
+
+.back-to-news {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    width: fit-content;
+    margin: 34px auto 0;
+
+    padding: 13px 28px;
+
+    background: rgba(255, 59, 79, 0.07);
+    border: 1px solid var(--red);
+    border-radius: 25px;
+
+    color: var(--red);
+    font-size: 14px;
+    font-weight: 500;
+
+    transition: 0.3s;
+}
+
+.back-to-news:hover {
+    background: var(--red);
+    color: var(--dark-text);
+    box-shadow: 0 0 18px rgba(255, 59, 79, 0.4);
+}
