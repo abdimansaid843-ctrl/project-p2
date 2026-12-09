@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GameHub - Colour Scheme Options</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: "Rubik", sans-serif; background: #2a2a2e; padding: 24px; }
+h1 { color: #fff; font-size: 22px; margin-bottom: 18px; text-align: center; }
+
+/* ============ SHARED MOCK STRUCTURE ============ */
+.scheme {
+    position: relative;
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto 42px;
+    padding: 18px 22px 30px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: var(--page);
+    color: var(--text);
+}
+.chip {
+    position: absolute; top: 12px; right: 14px; z-index: 9;
+    background: rgba(0,0,0,.55); color: #fff;
+    font-size: 11px; font-weight: 600; letter-spacing: 1px;
+    padding: 6px 12px; border-radius: 20px;
+}
+.scheme::before, .scheme::after {
+    content: ""; position: absolute; inset: -30% -10%;
+    pointer-events: none; z-index: 0;
+}
+.scheme::before { background: var(--glow1); filter: blur(40px); }
+.scheme::after  { background: var(--glow2); filter: blur(50px); }
+.scheme > * { position: relative; z-index: 1; }
+
+/* header */
+.glass {
+    display: flex; align-items: center; gap: 18px;
+    padding: 13px 18px; margin-bottom: 26px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 26px var(--shadow);
+}
+.logo { font-size: 21px; font-weight: 700; letter-spacing: 2px; white-space: nowrap;
+    background: var(--logo-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.logo i { font-style: normal; }
+.nav { display: flex; gap: 4px; flex: 1; }
+.nav span { font-size: 13px; font-weight: 500; padding: 8px 12px; border-radius: 16px; color: var(--nav); }
+.nav span.on { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-line); }
+.acts { display: flex; gap: 8px; align-items: center; }
+.btn { font-size: 12px; font-weight: 600; padding: 9px 16px; border-radius: 18px; border: 1px solid transparent; white-space: nowrap; }
+.btn.solid { background: var(--accent); color: var(--btn-on-accent); }
+.btn.ghost { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-line); }
+.search { font-size: 12px; padding: 9px 14px; border-radius: 18px; background: var(--input-bg);
+    border: 1px solid var(--input-border); color: var(--muted); min-width: 130px; }
+
+/* hero */
+.hero {
+    display: flex; gap: 28px; align-items: center;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 18px; padding: clamp(22px, 4vw, 44px);
+    box-shadow: 0 12px 30px var(--shadow); margin-bottom: 26px;
+}
+.hero-main { flex: 1; }
+.label { font-size: 12px; font-weight: 600; letter-spacing: 2px; color: var(--accent); margin-bottom: 14px; }
+.hero h2 { font-size: clamp(26px, 4vw, 42px); line-height: 1.15; margin-bottom: 14px; }
+.hero h2 span { display: block; color: var(--accent); }
+.hero p { font-size: 14px; line-height: 1.7; color: var(--muted); margin-bottom: 20px; max-width: 480px; }
+.cta { display: flex; gap: 12px; }
+.cta .btn { padding: 12px 20px; font-size: 13px; border-radius: 22px; }
+.side {
+    width: 240px; padding: 26px 18px; text-align: center;
+    background: var(--surface-2); border: 1px solid var(--accent-line);
+    border-radius: 16px; box-shadow: 0 8px 20px var(--shadow);
+}
+.side .icon { font-size: 56px; color: var(--accent); margin-bottom: 10px; }
+.side h3 { font-size: 18px; letter-spacing: 2px; margin-bottom: 6px; }
+.side p { font-size: 12px; color: var(--muted); }
+
+/* section + cards */
+.sec-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 14px; }
+.sec-head h3 { font-size: 21px; }
+.sec-head p { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.sec-head a { font-size: 13px; font-weight: 500; color: var(--accent); }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; overflow: hidden; box-shadow: 0 5px 15px var(--shadow);
+    transition: transform .25s ease, border-color .25s ease;
+}
+.card:hover { transform: translateY(-4px); border-color: var(--accent-line); }
+.thumb { height: 110px; position: relative; }
+.t1 { background: linear-gradient(135deg, var(--g1), var(--g2)); }
+.t2 { background: linear-gradient(135deg, var(--g2), var(--g3)); }
+.t3 { background: linear-gradient(135deg, var(--g3), var(--g1)); }
+.pill { position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,.7);
+    color: #fff; font-size: 10px; padding: 5px 10px; border-radius: 14px; }
+.card-body { padding: 15px; }
+.date { font-size: 11px; color: var(--accent); }
+.card-body h4 { font-size: 15px; margin: 8px 0; }
+.card-body p { font-size: 12px; color: var(--muted); line-height: 1.6; min-height: 38px; }
+.more { font-size: 12px; color: var(--accent); font-weight: 500; display: inline-block; margin-top: 8px; }
+.price { color: var(--green); font-weight: 600; }
+
+/* footer strip */
+.foot {
+    margin-top: 26px; padding: 18px 22px; border-radius: 16px;
+    background: var(--footer-bg); border-top: 2px solid var(--accent-line);
+    display: flex; justify-content: space-between; font-size: 12px; color: var(--muted);
+}
+.foot b { color: var(--accent); letter-spacing: 1px; }
+
+/* ============ A - FRESH MINT (light, green) ============ */
+.scheme-a {
+    --page: #F1F9F3; --surface: #FFFFFF; --surface-2: #F6FCF8;
+    --text: #10231B; --muted: #55665F;
+    --accent: #0E9F56; --accent-soft: rgba(14,159,86,.09); --accent-line: rgba(14,159,86,.35);
+    --btn-on-accent: #fff; --green: #0E9F56;
+    --border: rgba(16,35,27,.09); --shadow: rgba(16,35,27,.09);
+    --glass: rgba(255,255,255,.82); --glass-border: rgba(14,159,86,.28);
+    --nav: rgba(16,35,27,.8);
+    --input-bg: rgba(255,255,255,.9); --input-border: rgba(16,35,27,.15);
+    --footer-bg: #FFFFFF;
+    --logo-grad: linear-gradient(90deg, #0E9F56, #0B8A8A, #0E9F56);
+    --glow1: radial-gradient(520px circle at 12% 12%, rgba(14,159,86,.16), transparent 62%);
+    --glow2: radial-gradient(480px circle at 88% 78%, rgba(168,85,247,.10), transparent 65%);
+    --g1: #CDEBDB; --g2: #E7F5EE; --g3: #D9E7F7;
+}
+
+/* ============ B - AURORA DARK (dark, teal/green) ============ */
+.scheme-b {
+    --page: #0B1512; -- surface: #13211C; --surface: #13211C; --surface-2: #17281F;
+    --text: #EAF5EF; --muted: #9FB4AB;
+    --accent: #35D07F; --accent-soft: rgba(53,208,127,.12); --accent-line: rgba(53,208,127,.38);
+    --btn-on-accent: #06180F; --green: #7CFF8A;
+    --border: rgba(234,245,239,.10); --shadow: rgba(0,0,0,.35);
+    --glass: rgba(19,33,28,.78); --glass-border: rgba(53,208,127,.30);
+    --nav: rgba(234,245,239,.85);
+    --input-bg: rgba(255,255,255,.07); --input-border: rgba(234,245,239,.16);
+    --footer-bg: #0F1B17;
+    --logo-grad: linear-gradient(90deg, #35D07F, #22D3EE, #35D07F);
+    --glow1: radial-gradient(560px circle at 14% 10%, rgba(53,208,127,.16), transparent 62%);
+    --glow2: radial-gradient(500px circle at 86% 80%, rgba(34,211,238,.12), transparent 65%);
+    --g1: #1D3A31; --g2: #17303B; --g3: #204034;
+}
+.scheme-b .thumb .pill { background: rgba(0,0,0,.6); }
+
+/* ============ C - SOFT BLOOM (light, pink-purple bg + green) ============ */
+.scheme-c {
+    --page: #FAF6FD; --surface: #FFFFFF; --surface-2: #FBF8FE;
+    --text: #1E1630; --muted: #5E5573;
+    --accent: #7C3AED; --accent-soft: rgba(124,58,237,.09); --accent-line: rgba(124,58,237,.32);
+    --btn-on-accent: #fff; --green: #16A34A;
+    --border: rgba(30,22,48,.09); --shadow: rgba(30,22,48,.10);
+    --glass: rgba(255,255,255,.80); --glass-border: rgba(124,58,237,.28);
+    --nav: rgba(30,22,48,.8);
+    --input-bg: rgba(255,255,255,.9); --input-border: rgba(30,22,48,.15);
+    --footer-bg: #FFFFFF;
+    --logo-grad: linear-gradient(90deg, #7C3AED, #DB2777, #7C3AED);
+    --glow1: radial-gradient(560px circle at 10% 12%, rgba(219,39,119,.15), transparent 62%);
+    --glow2: radial-gradient(520px circle at 90% 80%, rgba(124,58,237,.14), transparent 65%);
+    --g1: #EBDCF9; --g2: #F7E4F1; --g3: #DFF3E6;
+}
+.scheme-c .hero h2 span { color: #DB2777; }
+.scheme-c .label { color: #DB2777; }
+
+/* ============ D - BLOOM NIGHT (mix: B's dark base + C's pink-purple) ============ */
+.scheme-d {
+    --page: #0F0A16; --surface: #17101F; --surface-2: #1E1529;
+    --text: #F6F1FC; --muted: #B7A9CC;
+    --accent: #C084FC; --accent-soft: rgba(192,132,252,.13); --accent-line: rgba(192,132,252,.38);
+    --btn-on-accent: #14091F; --green: #7CFF8A;
+    --border: rgba(246,241,252,.10); --shadow: rgba(0,0,0,.45);
+    --glass: rgba(23,16,31,.80); --glass-border: rgba(192,132,252,.32);
+    --nav: rgba(246,241,252,.85);
+    --input-bg: rgba(255,255,255,.06); --input-border: rgba(246,241,252,.16);
+    --footer-bg: #17101F;
+    --logo-grad: linear-gradient(90deg, #C084FC, #F472B6, #C084FC);
+    --glow1: radial-gradient(560px circle at 10% 12%, rgba(219,39,119,.32), transparent 62%);
+    --glow2: radial-gradient(520px circle at 88% 78%, rgba(147,51,234,.30), transparent 65%);
+    --g1: #4C2A6B; --g2: #7A2E56; --g3: #1F5A4D;
+}
+.scheme-d .btn.solid { background: #9333EA; color: #fff; }
+.scheme-d .hero h2 span { color: #F472B6; }
+.scheme-d .label { color: #F472B6; }
+.scheme-d .date, .scheme-d .more, .scheme-d .sec-head a { color: #C084FC; }
+.scheme-d .price { color: #7CFF8A; }
+</style>
+</head>
+<body>
+
+<h1>GameHub homepage - three colour schemes</h1>
+
+<!-- A -->
+<section class="scheme scheme-a">
+    <span class="chip">A - FRESH MINT</span>
+    <div class="glass">
+        <span class="logo"><i>&#127918;</i> GAMEHUB</span>
+        <nav class="nav"><span class="on">Home</span><span>News</span><span>Games</span><span>Shop</span></nav>
+        <div class="acts"><span class="btn solid">Login</span><span class="btn ghost">Sign-up</span><span class="search">Search game</span></div>
+    </div>
+    <div class="hero">
+        <div class="hero-main">
+            <div class="label">&#127918; WELCOME TO GAMEHUB</div>
+            <h2>Discover your next <span>gaming adventure.</span></h2>
+            <p>Explore the latest games, discover gaming news, watch videos and find your next favourite game all in one place.</p>
+            <div class="cta"><span class="btn solid">Explore Games &#8594;</span><span class="btn ghost">Latest News</span></div>
+        </div>
+        <div class="side"><div class="icon">&#127918;</div><h3>GAMEHUB</h3><p>Your gaming world starts here.</p></div>
+    </div>
+    <div class="sec-head"><div><h3>Latest Gaming News</h3><p>Fresh drops from the industry</p></div><a>View all news &#8594;</a></div>
+    <div class="grid">
+        <div class="card"><div class="thumb t1"><span class="pill">RELEASE</span></div><div class="card-body"><span class="date">Dec 08, 2026</span><h4>Grand Theft Auto VI is out now</h4><p>The biggest launch of the year finally arrived on console.</p><span class="more">Read more &#8594;</span></div></div>
+        <div class="card"><div class="thumb t2"><span class="pill">PC</span></div><div class="card-body"><span class="date">Dec 06, 2026</span><h4>GTA 6 PC: 44 apps appear on Steam</h4><p>Rockstar appears to be preparing a PC port already.</p><span class="more">Read more &#8594;</span></div></div>
+        <div class="card"><div class="thumb t3"><span class="pill">TRAILER</span></div><div class="card-body"><span class="date">Dec 03, 2026</span><h4>Sonic 4 trailer revealed</h4><p>Sonic and Amy travel through time in the new trailer.</p><span class="more">Read more &#8594;</span></div></div>
+    </div>
+    <div class="foot"><span><b>GAMEHUB</b> &nbsp; Your gaming world starts here.</span><span>&copy; 2026 GameHub</span></div>
+</section>
+
+<!-- B -->
+<section class="scheme scheme-b">
+    <span class="chip">B - AURORA DARK</span>
+    <div class="glass">
+        <span class="logo"><i>&#127918;</i> GAMEHUB</span>
+        <nav class="nav"><span class="on">Home</span><span>News</span><span>Games</span><span>Shop</span></nav>
+        <div class="acts"><span class="btn solid">Login</span><span class="btn ghost">Sign-up</span><span class="search">Search game</span></div>
+    </div>
+    <div class="hero">
+        <div class="hero-main">
+            <div class="label">&#127918; WELCOME TO GAMEHUB</div>
+            <h2>Discover your next <span>gaming adventure.</span></h2>
+            <p>Explore the latest games, discover gaming news, watch videos and find your next favourite game all in one place.</p>
+            <div class="cta"><span class="btn solid">Explore Games &#8594;</span><span class="btn ghost">Latest News</span></div>
+        </div>
+        <div class="side"><div class="icon">&#127918;</div><h3>GAMEHUB</h3><p>Your gaming world starts here.</p></div>
+    </div>
+    <div class="sec-head"><div><h3>Latest Gaming News</h3><p>Fresh drops from the industry</p></div><a>View all news &#8594;</a></div>
+    <div class="grid">
+        <div class="card"><div class="thumb t1"><span class="pill">RELEASE</span></div><div class="card-body"><span class="date">Dec 08, 2026</span><h4>Grand Theft Auto VI is out now</h4><p>The biggest launch of the year finally arrived on console.</p><span class="more">Read more &#8594;</span></div></div>
+        <div class="card"><div class="thumb t2"><span class="pill">PC</span></div><div class="card-body"><span class="date">Dec 06, 2026</span><h4>GTA 6 PC: 44 apps appear on Steam</h4><p>Rockstar appears to be preparing a PC port already.</p><span class="more">Read more &#8594;</span></div></div>
+        <div class="card"><div class="thumb t3"><span class="pill">TRAILER</span></div><div class="card-body"><span class="date">Dec 03, 2026</span><h4>Sonic 4 trailer revealed</h4><p>Sonic and Amy travel through time in the new trailer.</p><span class="more">Read more &#8594;</span></div></div>
+    </div>
+    <div class="foot"><span><b>GAMEHUB</b> &nbsp; Your gaming world starts here.</span><span>&copy; 2026 GameHub</span></div>
+</section>
+
+<!-- C -->
+<section class="scheme scheme-c">
+    <span class="chip">C - SOFT BLOOM</span>
+    <div class="glass">
+        <span class="logo"><i>&#127918;</i> GAMEHUB</span>
+        <nav class="nav"><span class="on">Home</span><span>News</span><span>Games</span><span>Shop</span></nav>
+        <div class="acts"><span class="btn solid">Login</span><span class="btn ghost">Sign-up</span><span class="search">Search game</span></div>
+    </div>
+    <div class="hero">
+        <div class="hero-main">
+            <div class="label">&#127918; WELCOME TO GAMEHUB</div>
+            <h2>Discover your next <span>gaming adventure.</span></h2>
+            <p>Explore the latest games, discover gaming news, watch videos and find your next favourite game all in one place.</p>
+            <div class="cta"><span class="btn solid">Explore Games &#8594;</span><span class="btn ghost">Latest News</span></div>
+        </div>
+        <div class="side"><div class="icon">&#127918;</div><h3>GAMEHUB</h3><p>Your gaming world starts here.</p></div>
+    </div>
+    <div class="sec-head"><div><h3>Latest Gaming News</h3><p>Fresh drops from the industry</p></div><a>View all news &#8594;</a></div>
+    <div class="grid">
+        <div class="card"><div class="thumb t1"><span class="pill">RELEASE</span></div><div class="card-body"><span class="date">Dec 08, 2026</span><h4>Grand Theft Auto VI is out now</h4><p>The biggest launch of the year finally arrived on console.</p><span class="more">Read more &#8594;</span></div></div>
+        <div class="card"><div class="thumb t2"><span class="pill">PC</span></div><div class="card-body"><span class="date">Dec 06, 2026</span><h4>GTA 6 PC: 44 apps appear on Steam</h4><p>Rockstar appears to be preparing a PC port already.</p><span class="more">Read more &#8594;</span></div></div>
+        <div class="card"><div class="thumb t3"><span class="pill">TRAILER</span></div><div class="card-body"><span class="date">Dec 03, 2026</span><h4>Sonic 4 trailer revealed</h4><p>Sonic and Amy travel through time in the new trailer.</p><span class="more">Read more &#8594;</span></div></div>
+    </div>
+    <div class="foot"><span><b>GAMEHUB</b> &nbsp; Your gaming world starts here.</span><span>&copy; 2026 GameHub</span></div>
+</section>
+
+<!-- D - MIX OF B + C -->
+<section class="scheme scheme-d">
+    <span class="chip">D - BLOOM NIGHT (mix of B + C)</span>
+    <div class="glass">
+        <span class="logo"><i>&#127918;</i> GAMEHUB</span>
+        <nav class="nav"><span class="on">Home</span><span>News</span><span>Games</span><span>Shop</span></nav>
+        <div class="acts"><span class="btn solid">Login</span><span class="btn ghost">Sign-up</span><span class="search">Search game</span></div>
+    </div>
+    <div class="hero">
+        <div class="hero-main">
+            <div class="label">&#127918; WELCOME TO GAMEHUB</div>
+            <h2>Discover your next <span>gaming adventure.</span></h2>
+            <p>Explore the latest games, discover gaming news, watch videos and find your next favourite game all in one place.</p>
+            <div class="cta"><span class="btn solid">Explore Games &#8594;</span><span class="btn ghost">Latest News</span></div>
+        </div>
+        <div class="side"><div class="icon">&#127918;</div><h3>GAMEHUB</h3><p>Your gaming world starts here.</p></div>
+    </div>
+    <div class="sec-head"><div><h3>Latest Gaming News</h3><p>Fresh drops from the industry</p></div><a>View all news &#8594;</a></div>
+    <div class="grid">
+        <div class="card"><div class="thumb t1"><span class="pill">RELEASE</span></div><div class="card-body"><span class="date">Dec 08, 2026</span><h4>Grand Theft Auto VI is out now</h4><p>The biggest launch of the year finally arrived on console.</p><span class="more">Read more &#8594;</span></div></div>
+        <div class="card"><div class="thumb t2"><span class="pill">PC</span></div><div class="card-body"><span class="date">Dec 06, 2026</span><h4>GTA 6 PC: 44 apps appear on Steam</h4><p>Rockstar appears to be preparing a PC port already.</p><span class="more">Read more &#8594;</span></div></div>
+        <div class="card"><div class="thumb t3"><span class="pill">TRAILER</span></div><div class="card-body"><span class="date">Dec 03, 2026</span><h4>Sonic 4 trailer revealed</h4><p>Sonic and Amy travel through time in the new trailer.</p><span class="more">Read more &#8594;</span></div></div>
+    </div>
+    <div class="foot"><span><b>GAMEHUB</b> &nbsp; Your gaming world starts here.</span><span>&copy; 2026 GameHub</span></div>
+</section>
+
+</body>
+</html>
