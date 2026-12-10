@@ -26,7 +26,7 @@
         rel="stylesheet"
     >
 
-    <!-- LOGIN PAGE CSS (dark teal / cyan scheme) -->
+    <!-- LOGIN POPUP CSS (dark teal / cyan scheme) -->
     <link rel="stylesheet" href="css/login.css">
 
     <!-- FAVICON: the navigation logo (game controller icon) as an inline SVG - lives in the code itself, no favicon folder needed -->
@@ -34,491 +34,160 @@
 
 </head>
 
-<body>
+<body class="auth-popup login-popup">
 
     <!-- =========================================
-         1. NAVIGATION - LIQUID GLASS
+         LOGIN POPUP - ITS OWN WINDOW
+         (only the login card is visible here)
          ========================================= -->
 
-    <header class="site-header">
+    <main class="auth-card">
 
-        <div class="container-fluid">
-
-            <div class="row align-items-center">
-
-                <!-- WEBSITE LOGO -->
-                <div class="col-12 col-md-2">
-
-                    <a href="../gamehub/gamehub.html" class="logo">
-                        <i class="bi bi-controller"></i>
-                        GAMEHUB
-                    </a>
-
-                </div>
-
-                <!-- NAVIGATION LINKS -->
-                <div class="col-12 col-md-6">
-
-                    <nav class="nav-links" aria-label="Main navigation">
-
-                        <a href="../gamehub/gamehub.html">
-                            <i class="bi bi-house-door"></i>
-                            Home
-                        </a>
-
-                        <a href="../Gaming_News/news%20homepage/news.html">
-                            <i class="bi bi-newspaper"></i>
-                            News
-                        </a>
-
-                        <a href="../game-overview/game%20overview.html">
-                            <i class="bi bi-controller"></i>
-                            Games
-                        </a>
-
-                        <span class="nav-divider"></span>
-
-                        <a href="shop.php">
-                            <i class="bi bi-bag"></i>
-                            Shop
-                        </a>
-
-                        <a href="cart.php">
-                            <i class="bi bi-cart3"></i>
-                            Cart
-                        </a>
-
-                        <a href="checkout.php">
-                            <i class="bi bi-credit-card"></i>
-                            Checkout
-                        </a>
-
-                        <span class="nav-divider"></span>
-
-                        <a href="../gamehub/gamehub.html#faq">
-                            <i class="bi bi-question-circle"></i>
-                            FAQ
-                        </a>
-
-                        <a href="../gamehub/gamehub.html#about">
-                            <i class="bi bi-info-circle"></i>
-                            About
-                        </a>
-
-                        <a href="../contact/contact.html">
-                            <i class="bi bi-envelope"></i>
-                            Contact
-                        </a>
-
-                    </nav>
-
-                </div>
-
-                <!-- ACCOUNT AND SEARCH -->
-                <div class="col-12 col-md-4">
-
-                    <div class="account-search">
-
-                        <!-- LOGIN AND SIGN-UP BUTTONS -->
-                        <div class="account-buttons">
-
-                            <a href="login.php" class="account-btn login-btn active">
-                                <i class="bi bi-person"></i>
-                                Login
-                            </a>
-
-                            <a href="signup.php" class="account-btn signup-btn">
-                                <i class="bi bi-person-plus"></i>
-                                Sign-up
-                            </a>
-
-                        </div>
-
-                        <!-- SEARCH BAR -->
-                        <form class="search-form" role="search" action="test.html" method="get">
-
-                            <label for="gameSearchInput" class="visually-hidden">
-                                Search games
-                            </label>
-
-                            <input
-                                type="search"
-                                id="gameSearchInput"
-                                name="q"
-                                placeholder="Search games..."
-                            >
-
-                            <button type="submit" aria-label="Search">
-                                <i class="bi bi-search"></i>
-                            </button>
-
-                        </form>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </header>
+        <!-- CLOSE POPUP: takes the visitor back to the website -->
+        <a
+            href="../gamehub/gamehub.html"
+            class="close-popup"
+            aria-label="Close login popup"
+        >
+            <i class="bi bi-x-lg"></i>
+        </a>
 
 
-    <!-- =========================================
-         2. LOGIN PAGE
-         ========================================= -->
+        <!-- POPUP BRAND -->
+        <a href="../gamehub/gamehub.html" class="auth-logo">
+            <i class="bi bi-controller"></i>
+            GAMEHUB
+        </a>
 
-    <main class="login-page">
+        <span class="section-tag">
+            <i class="bi bi-box-arrow-in-right"></i>
+            WELCOME BACK
+        </span>
 
+        <h1>
+            LOG IN TO <span>GAMEHUB.</span>
+        </h1>
 
-        <!-- LOGIN HERO -->
-        <section class="login-hero">
-
-            <div class="hero-content">
-
-                <span class="section-tag">
-                    <i class="bi bi-controller"></i>
-                    WELCOME BACK
-                </span>
-
-                <h1>
-                    LOG IN TO <span>GAMEHUB.</span>
-                </h1>
-
-                <p>
-                    Pick up where you left off. Sign in to access your
-                    games, orders and news tailored for you.
-                </p>
-
-                <div class="hero-perks">
-
-                    <div class="perk">
-                        <i class="bi bi-bag-check"></i>
-                        <div>
-                            <h4>Your orders</h4>
-                            <p>Track purchases and checkout faster.</p>
-                        </div>
-                    </div>
-
-                    <div class="perk">
-                        <i class="bi bi-heart"></i>
-                        <div>
-                            <h4>Favourite games</h4>
-                            <p>Keep your saved games in one place.</p>
-                        </div>
-                    </div>
-
-                    <div class="perk">
-                        <i class="bi bi-bell"></i>
-                        <div>
-                            <h4>News for you</h4>
-                            <p>Get updates on the games you follow.</p>
-                        </div>
-                    </div>
-
-                </div>
-
-            </div>
-
-            <div class="hero-decoration">
-                <i class="bi bi-controller"></i>
-            </div>
-
-        </section>
+        <p class="auth-description">
+            Pick up where you left off and access your games,
+            orders and news.
+        </p>
 
 
         <!-- LOGIN FORM -->
-        <section class="login-form-section" id="login-form">
+        <form id="loginForm" novalidate>
 
-            <div class="row g-5 align-items-center">
+            <!-- EMAIL -->
+            <div class="form-group">
 
-                <!-- LEFT SIDE INFORMATION -->
-                <div class="col-12 col-lg-5">
+                <label for="loginEmail">
+                    Email Address *
+                </label>
 
-                    <div class="form-intro">
+                <input
+                    type="email"
+                    id="loginEmail"
+                    name="email"
+                    placeholder="example@email.com"
+                    required
+                >
 
-                        <span class="section-tag">ACCOUNT ACCESS</span>
-
-                        <h2>
-                            Good to see <span>you again.</span>
-                        </h2>
-
-                        <p>
-                            Enter your details below to log in.
-                            All fields marked with * are required.
-                        </p>
-
-                        <div class="support-detail">
-
-                            <i class="bi bi-shield-check"></i>
-
-                            <div>
-                                <h4>Secure login</h4>
-                                <p>Your account information is handled securely.</p>
-                            </div>
-
-                        </div>
-
-                        <div class="support-detail">
-
-                            <i class="bi bi-question-circle"></i>
-
-                            <div>
-                                <h4>Need help?</h4>
-                                <p>
-                                    Check the
-                                    <a href="../gamehub/gamehub.html#faq">FAQ</a>
-                                    or contact our
-                                    <a href="../contact/contact.html">support team</a>.
-                                </p>
-                            </div>
-
-                        </div>
-
-                        <p class="signup-hint">
-                            No account yet?
-                            <a href="signup.php">Create one here</a>.
-                        </p>
-
-                    </div>
-
-                </div>
-
-                <!-- RIGHT SIDE FORM -->
-                <div class="col-12 col-lg-7">
-
-                    <div class="login-form-container">
-
-                        <h3>Log in</h3>
-
-                        <p class="form-description">
-                            Welcome back to GameHub.
-                        </p>
-
-                        <form id="loginForm" novalidate>
-
-                            <!-- EMAIL -->
-                            <div class="form-group">
-
-                                <label for="loginEmail">
-                                    Email Address *
-                                </label>
-
-                                <input
-                                    type="email"
-                                    id="loginEmail"
-                                    name="email"
-                                    placeholder="example@email.com"
-                                    required
-                                >
-
-                                <small class="error-message" id="emailError"></small>
-
-                            </div>
-
-
-                            <!-- PASSWORD -->
-                            <div class="form-group">
-
-                                <label for="loginPassword">
-                                    Password *
-                                </label>
-
-                                <div class="password-field">
-
-                                    <input
-                                        type="password"
-                                        id="loginPassword"
-                                        name="password"
-                                        placeholder="Your password"
-                                        required
-                                        minlength="8"
-                                    >
-
-                                    <button
-                                        type="button"
-                                        class="toggle-password"
-                                        aria-label="Show password"
-                                    >
-                                        <i class="bi bi-eye"></i>
-                                    </button>
-
-                                </div>
-
-                                <small class="error-message" id="passwordError"></small>
-
-                            </div>
-
-
-                            <!-- OPTIONS -->
-                            <div class="login-options">
-
-                                <div class="remember-check">
-
-                                    <input
-                                        type="checkbox"
-                                        id="rememberMe"
-                                    >
-
-                                    <label for="rememberMe">
-                                        Remember me
-                                    </label>
-
-                                </div>
-
-                                <a href="#" class="forgot-link">
-                                    Forgot password?
-                                </a>
-
-                            </div>
-
-
-                            <!-- SUBMIT BUTTON -->
-                            <button type="submit" class="submit-button">
-
-                                <span>Log in</span>
-
-                                <i class="bi bi-box-arrow-in-right"></i>
-
-                            </button>
-
-
-                            <!-- FORM FEEDBACK -->
-                            <div
-                                id="formFeedback"
-                                class="form-feedback"
-                                role="status"
-                                aria-live="polite"
-                            ></div>
-
-                        </form>
-
-                    </div>
-
-                </div>
+                <small class="error-message" id="emailError"></small>
 
             </div>
 
-        </section>
+
+            <!-- PASSWORD -->
+            <div class="form-group">
+
+                <label for="loginPassword">
+                    Password *
+                </label>
+
+                <div class="password-field">
+
+                    <input
+                        type="password"
+                        id="loginPassword"
+                        name="password"
+                        placeholder="Your password"
+                        required
+                        minlength="8"
+                    >
+
+                    <button
+                        type="button"
+                        class="toggle-password"
+                        aria-label="Show password"
+                    >
+                        <i class="bi bi-eye"></i>
+                    </button>
+
+                </div>
+
+                <small class="error-message" id="passwordError"></small>
+
+            </div>
+
+
+            <!-- OPTIONS -->
+            <div class="login-options">
+
+                <div class="remember-check">
+
+                    <input
+                        type="checkbox"
+                        id="rememberMe"
+                    >
+
+                    <label for="rememberMe">
+                        Remember me
+                    </label>
+
+                </div>
+
+                <a href="#" class="forgot-link">
+                    Forgot password?
+                </a>
+
+            </div>
+
+
+            <!-- SUBMIT BUTTON -->
+            <button type="submit" class="submit-button">
+
+                <span>Log in</span>
+
+                <i class="bi bi-box-arrow-in-right"></i>
+
+            </button>
+
+
+            <!-- FORM FEEDBACK -->
+            <div
+                id="formFeedback"
+                class="form-feedback"
+                role="status"
+                aria-live="polite"
+            ></div>
+
+        </form>
+
+
+        <!-- SWITCH TO SIGN-UP -->
+        <p class="switch-auth">
+            No account yet?
+
+            <a href="../sign_up/sign_up.html" class="switch-link">
+                Create one here
+                <i class="bi bi-arrow-right"></i>
+            </a>
+        </p>
 
     </main>
 
 
-    <!-- =========================================
-         FOOTER
-         ========================================= -->
-
-    <footer class="site-footer" id="about">
-
-        <div class="footer-content">
-
-
-            <!-- FOOTER BRAND -->
-            <div class="footer-brand">
-
-                <a href="../gamehub/gamehub.html" class="footer-logo">
-                    <i class="bi bi-controller"></i>
-                    GAMEHUB
-                </a>
-
-                <p>
-                    Your gaming world starts here.
-                    Discover games, gaming news and more.
-                </p>
-
-                <!-- SOCIAL MEDIA LINKS -->
-                <div class="social-icons">
-
-                    <a href="#" aria-label="Discord">
-                        <i class="bi bi-discord"></i>
-                    </a>
-
-                    <a href="#" aria-label="Instagram">
-                        <i class="bi bi-instagram"></i>
-                    </a>
-
-                    <a href="#" aria-label="YouTube">
-                        <i class="bi bi-youtube"></i>
-                    </a>
-
-                    <a href="#" aria-label="Twitter">
-                        <i class="bi bi-twitter-x"></i>
-                    </a>
-
-                </div>
-
-            </div>
-
-
-            <!-- QUICK LINKS -->
-            <div class="footer-column">
-
-                <h3>Quick Links</h3>
-
-                <a href="../gamehub/gamehub.html">Home</a>
-                <a href="../Gaming_News/news%20homepage/news.html">Latest News</a>
-                <a href="../game-overview/game%20overview.html">Games</a>
-                <a href="../gamehub/gamehub.html#faq">FAQ</a>
-
-            </div>
-
-
-            <!-- INFORMATION -->
-            <div class="footer-column">
-
-                <h3>Information</h3>
-
-                <a href="#about">About Us</a>
-                <a href="../contact/contact.html">Contact</a>
-                <a href="../gamehub/gamehub.html#faq">Help Centre</a>
-                <a href="#about">Privacy Policy</a>
-
-            </div>
-
-
-            <!-- CONTACT -->
-            <div class="footer-column" id="contact">
-
-                <h3>Contact</h3>
-
-                <p>
-                    <i class="bi bi-envelope"></i>
-                    support@gamehub.com
-                </p>
-
-                <p>
-                    <i class="bi bi-globe"></i>
-                    GameHub Gaming Platform
-                </p>
-
-            </div>
-
-
-        </div>
-
-
-        <!-- COPYRIGHT -->
-        <div class="footer-bottom">
-
-            <p>
-                &copy; 2026 GameHub. All rights reserved.
-            </p>
-
-            <p>
-                Made for gamers
-                <i class="bi bi-controller"></i>
-            </p>
-
-        </div>
-
-    </footer>
-
-
-    <!-- BOOTSTRAP JAVASCRIPT -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-
-    <!-- LOGIN PAGE JAVASCRIPT -->
+    <!-- LOGIN POPUP JAVASCRIPT -->
     <script src="js/login.js"></script>
 
 </body>
