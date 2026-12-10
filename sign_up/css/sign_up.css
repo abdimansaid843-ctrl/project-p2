@@ -10,7 +10,7 @@
 }
 
 :root {
-    /* SIGN-UP PAGE COLOR SCHEME (dark green / lime) */
+    /* SIGN-UP POPUP COLOR SCHEME (dark green / lime) */
     --page-background: #0a1410;
     --header-background: #0e1f18;
 
@@ -33,7 +33,6 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 120px;
 }
 
 body {
@@ -41,11 +40,22 @@ body {
     background: var(--page-background); /* base page color (green/lime theme) */
     color: var(--white);
     min-height: 100vh;
-    position: relative; /* needed for animated background layers */
+    position: relative; /* needed for background layers */
     overflow-x: hidden;
 }
 
-/* STATIC PAGE BACKGROUND GLOW (green/lime theme to match sign-up page)
+/* THE POPUP FILLS THE WHOLE WINDOW - nothing else is visible */
+.auth-popup {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 100vh;
+
+    padding: 30px 15px;
+}
+
+/* STATIC PAGE BACKGROUND GLOW (green/lime theme)
    Painted once and never repainted, so the page stays smooth. */
 body::before,
 body::after {
@@ -58,19 +68,19 @@ body::after {
 
 body::before {
     background:
-        radial-gradient(650px circle at 12% 15%, rgba(74, 222, 128, 0.16), transparent 60%),
-        radial-gradient(520px circle at 85% 20%, rgba(163, 230, 53, 0.12), transparent 62%),
-        radial-gradient(420px circle at 75% 80%, rgba(22, 163, 74, 0.12), transparent 65%);
+        radial-gradient(650px circle at 12% 15%, rgba(74, 222, 128, 0.20), transparent 60%),
+        radial-gradient(520px circle at 85% 20%, rgba(163, 230, 53, 0.15), transparent 62%),
+        radial-gradient(420px circle at 75% 80%, rgba(22, 163, 74, 0.15), transparent 65%);
     filter: blur(12px);
-    opacity: 0.35;
+    opacity: 0.4;
 }
 
 body::after {
     background:
-        radial-gradient(520px circle at 25% 75%, rgba(163, 230, 53, 0.10), transparent 62%),
-        radial-gradient(460px circle at 70% 65%, rgba(74, 222, 128, 0.12), transparent 64%);
+        radial-gradient(520px circle at 25% 75%, rgba(163, 230, 53, 0.12), transparent 62%),
+        radial-gradient(460px circle at 70% 65%, rgba(74, 222, 128, 0.14), transparent 64%);
     filter: blur(18px);
-    opacity: 0.2;
+    opacity: 0.25;
 }
 
 a {
@@ -78,72 +88,91 @@ a {
 }
 
 button,
-input,
-textarea,
-select {
+input {
     font-family: inherit;
 }
 
 
 /* =========================================
-   2. NAVIGATION - LIQUID GLASS
+   2. AUTH POPUP CARD
    ========================================= */
 
-.site-header {
-    position: sticky;
-    top: 10px;
-    z-index: 1000;
+.auth-card {
+    position: relative;
 
-    width: 96%;
-    margin: 10px auto 35px;
-    padding: 15px 10px;
+    width: 100%;
+    max-width: 470px;
 
-    background: rgba(14, 31, 24, 0.78);
+    padding: 42px 38px;
 
-    backdrop-filter: blur(15px) saturate(180%);
-    -webkit-backdrop-filter: blur(15px) saturate(180%);
+    background:
+        radial-gradient(
+            circle at 85% 5%,
+            rgba(74, 222, 128, 0.14),
+            transparent 45%
+        ),
+        linear-gradient(
+            160deg,
+            rgba(18, 48, 36, 0.96),
+            rgba(10, 28, 21, 0.96)
+        );
 
-    border: 1px solid rgba(74, 222, 128, 0.2);
-    border-radius: 22px;
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
 
     box-shadow:
-        0 8px 30px rgba(0, 0, 0, 0.4),
-        inset 0 1px 1px rgba(255, 255, 255, 0.12);
+        0 25px 60px rgba(0, 0, 0, 0.5),
+        inset 0 1px 1px rgba(255, 255, 255, 0.08);
 
-    overflow: hidden;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
 }
 
-.site-header::before {
-    content: "";
 
+/* CLOSE BUTTON (top-right corner of the popup) */
+
+.close-popup {
     position: absolute;
-    top: 0;
-    left: 8%;
-    right: 8%;
+    top: 18px;
+    right: 18px;
 
-    height: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-    background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(74, 222, 128, 0.8),
-        transparent
-    );
+    width: 36px;
+    height: 36px;
 
-    pointer-events: none;
+    background: rgba(255, 255, 255, 0.06);
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 50%;
+
+    color: var(--light-text);
+    font-size: 15px;
+
+    transition: 0.3s;
+}
+
+.close-popup:hover {
+    background: rgba(74, 222, 128, 0.15);
+    border-color: var(--green);
+    color: var(--green);
+
+    transform: rotate(90deg);
 }
 
 
-/* =========================================
-   3. WEBSITE LOGO
-   ========================================= */
+/* POPUP BRAND */
 
-.logo {
+.auth-logo {
     display: inline-flex;
     align-items: center;
     gap: 8px;
 
-    font-size: 24px;
+    margin-bottom: 22px;
+
+    font-size: 22px;
     font-weight: 700;
     letter-spacing: 2px;
 
@@ -165,13 +194,12 @@ select {
     transition: text-shadow 0.3s ease;
 }
 
-.logo i {
-    font-size: 27px;
+.auth-logo i {
+    font-size: 25px;
     color: inherit; /* keeps icon inside the gradient text */
 }
 
-/* OPPOSITE GRADIENT ON HOVER */
-.logo:hover {
+.auth-logo:hover {
     background-image: linear-gradient(90deg, #a3e635 0%, #4ade80 50%, #a3e635 100%);
     text-shadow:
         0 0 8px rgba(163, 230, 53, 0.35),
@@ -180,240 +208,8 @@ select {
 
 
 /* =========================================
-   4. NAVIGATION MENU
+   3. POPUP HEADING
    ========================================= */
-
-.nav-links {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-
-    width: 100%;
-    min-width: 0;
-
-    padding: 8px 5px 12px;
-
-    overflow-x: auto;
-    overflow-y: hidden;
-
-    white-space: nowrap;
-
-    scroll-behavior: smooth;
-    scrollbar-width: thin;
-    scrollbar-color: var(--green) transparent;
-
-    -webkit-overflow-scrolling: touch;
-}
-
-.nav-links::-webkit-scrollbar {
-    height: 4px;
-}
-
-.nav-links::-webkit-scrollbar-track {
-    background: transparent;
-}
-
-.nav-links::-webkit-scrollbar-thumb {
-    background: var(--green);
-    border-radius: 20px;
-}
-
-.nav-links a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-
-    flex-shrink: 0;
-
-    padding: 10px 12px;
-
-    color: rgba(255, 255, 255, 0.9);
-
-    font-size: 13px;
-    font-weight: 500;
-
-    border: 1px solid transparent;
-    border-radius: 20px;
-
-    /* ONLY THE PROPERTIES THAT ACTUALLY CHANGE ON HOVER */
-    transition:
-        color 0.3s ease,
-        background-color 0.3s ease,
-        border-color 0.3s ease,
-        box-shadow 0.3s ease;
-}
-
-.nav-links a i {
-    font-size: 15px;
-}
-
-.nav-links a:hover,
-.nav-links a.active {
-    color: white;
-
-    background: rgba(74, 222, 128, 0.18);
-    border-color: rgba(74, 222, 128, 0.35);
-
-    box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.1),
-        0 3px 12px rgba(74, 222, 128, 0.15);
-}
-
-.nav-divider {
-    flex-shrink: 0;
-
-    width: 1px;
-    height: 25px;
-
-    margin: 0 5px;
-
-    background: rgba(255, 255, 255, 0.2);
-}
-
-
-/* =========================================
-   5. ACCOUNT BUTTONS
-   ========================================= */
-
-.account-search {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-
-    width: 100%;
-}
-
-.account-buttons {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-
-    flex-shrink: 0;
-}
-
-.account-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-
-    width: 85px;
-    padding: 8px 6px;
-
-    border-radius: 20px;
-
-    color: white;
-
-    font-size: 12px;
-    font-weight: 600;
-
-    white-space: nowrap;
-
-    transition: 0.3s;
-}
-
-.login-btn {
-    background: rgba(163, 230, 53, 0.1);
-    border: 1px solid var(--lime);
-}
-
-.login-btn:hover {
-    background: var(--lime);
-    color: var(--dark-text);
-}
-
-.signup-btn {
-    background: var(--dark-green);
-    border: 1px solid var(--dark-green);
-}
-
-.signup-btn:hover,
-.signup-btn.active {
-    background: var(--green);
-    border-color: var(--green);
-    color: var(--dark-text);
-
-    box-shadow: 0 0 10px rgba(74, 222, 128, 0.35);
-}
-
-
-/* =========================================
-   6. SEARCH BAR
-   ========================================= */
-
-.search-form {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-
-    width: 100%;
-    min-width: 0;
-}
-
-.search-form input {
-    width: 100%;
-    min-width: 0;
-
-    padding: 10px 13px;
-
-    background: rgba(255, 255, 255, 0.06);
-
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 20px;
-
-    color: white;
-
-    font-size: 12px;
-    outline: none;
-
-    transition: 0.3s;
-}
-
-.search-form input::placeholder {
-    color: var(--light-text);
-}
-
-.search-form input:focus {
-    border-color: var(--green);
-    box-shadow: 0 0 8px rgba(74, 222, 128, 0.25);
-}
-
-.search-form button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    padding: 10px 13px;
-
-    background: var(--dark-green);
-
-    border: 1px solid var(--dark-green);
-    border-radius: 20px;
-
-    color: white;
-    cursor: pointer;
-
-    transition: 0.3s;
-}
-
-.search-form button:hover {
-    background: var(--green);
-    color: var(--dark-text);
-    box-shadow: 0 0 10px rgba(74, 222, 128, 0.35);
-}
-
-
-/* =========================================
-   7. SIGN-UP PAGE GENERAL
-   ========================================= */
-
-.signup-page {
-    width: 92%;
-    max-width: 1450px;
-
-    margin: 0 auto;
-}
 
 .section-tag {
     display: inline-flex;
@@ -422,302 +218,44 @@ select {
 
     color: var(--green);
 
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: 2px;
     text-transform: uppercase;
 }
 
+.auth-card h1 {
+    margin: 14px 0 12px;
 
-/* =========================================
-   8. SIGN-UP HERO
-   ========================================= */
-
-.signup-hero {
-    position: relative;
-
-    display: flex;
-    align-items: center;
-
-    min-height: 390px;
-
-    padding: 65px;
-
-    margin-bottom: 100px;
-
-    background:
-        radial-gradient(
-            circle at 85% 30%,
-            rgba(74, 222, 128, 0.2),
-            transparent 35%
-        ),
-        linear-gradient(
-            120deg,
-            #10261d,
-            #122c20,
-            #143526
-        );
-
-    border: 1px solid var(--border-color);
-    border-radius: 25px;
-
-    overflow: hidden;
-
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
-}
-
-.hero-content {
-    position: relative;
-    z-index: 2;
-
-    max-width: 650px;
-}
-
-.hero-content h1 {
-    margin: 20px 0;
-
-    font-size: clamp(38px, 6vw, 65px);
+    font-size: clamp(28px, 7vw, 36px);
     font-weight: 700;
-    line-height: 1.1;
+    line-height: 1.15;
 }
 
-.hero-content h1 span {
+.auth-card h1 span {
     color: var(--green);
 
     text-shadow: 0 0 20px rgba(74, 222, 128, 0.35);
 }
 
-.hero-content > p {
-    max-width: 550px;
-
-    margin-bottom: 28px;
+.auth-description {
+    margin-bottom: 26px;
 
     color: var(--light-text);
-    font-size: 16px;
-    line-height: 1.8;
-}
-
-/* HERO PERKS (sign-up benefits) */
-
-.hero-perks {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-
-    max-width: 480px;
-}
-
-.perk {
-    display: flex;
-    align-items: flex-start;
-    gap: 14px;
-
-    padding: 15px 18px;
-
-    background: rgba(10, 28, 21, 0.6);
-
-    border: 1px solid rgba(74, 222, 128, 0.15);
-    border-radius: 14px;
-}
-
-.perk > i {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 40px;
-    height: 40px;
-
-    flex-shrink: 0;
-
-    background: rgba(74, 222, 128, 0.13);
-
-    border-radius: 11px;
-
-    color: var(--green);
-    font-size: 19px;
-}
-
-.perk h4 {
-    margin-bottom: 3px;
-
     font-size: 14px;
-    font-weight: 600;
-}
-
-.perk p {
-    margin: 0;
-
-    color: var(--light-text);
-    font-size: 12.5px;
-    line-height: 1.6;
-}
-
-.hero-decoration {
-    position: absolute;
-
-    right: 10%;
-    top: 50%;
-
-    transform: translateY(-50%) rotate(-15deg);
-
-    color: rgba(74, 222, 128, 0.12);
-
-    font-size: 230px;
-
-    filter: drop-shadow(0 0 30px rgba(74, 222, 128, 0.15));
-
-    pointer-events: none;
+    line-height: 1.7;
 }
 
 
 /* =========================================
-   9. SIGN-UP FORM SECTION
+   4. SIGN-UP FORM
    ========================================= */
 
-.signup-form-section {
-    margin-bottom: 110px;
-    padding: 60px 45px;
-
-    background:
-        linear-gradient(
-            135deg,
-            rgba(16, 38, 29, 0.95),
-            rgba(15, 44, 33, 0.95)
-        );
-
-    border: 1px solid var(--border-color);
-    border-radius: 25px;
+.form-group {
+    margin-top: 18px;
 }
 
-.form-intro h2 {
-    margin: 20px 0;
-
-    font-size: clamp(30px, 4vw, 43px);
-    font-weight: 700;
-    line-height: 1.2;
-}
-
-.form-intro h2 span {
-    color: var(--green);
-}
-
-.form-intro > p {
-    margin-bottom: 35px;
-
-    color: var(--light-text);
-
-    font-size: 15px;
-    line-height: 1.8;
-}
-
-.support-detail {
-    display: flex;
-    align-items: flex-start;
-    gap: 15px;
-
-    margin-bottom: 25px;
-}
-
-.support-detail > i {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 43px;
-    height: 43px;
-
-    flex-shrink: 0;
-
-    background: rgba(163, 230, 53, 0.1);
-
-    border-radius: 12px;
-
-    color: var(--lime);
-    font-size: 20px;
-}
-
-.support-detail h4 {
-    margin-bottom: 5px;
-
-    font-size: 15px;
-    font-weight: 600;
-}
-
-.support-detail p {
-    margin: 0;
-
-    color: var(--light-text);
-    font-size: 13px;
-    line-height: 1.6;
-}
-
-.support-detail p a {
-    color: var(--green);
-    font-weight: 600;
-
-    transition: 0.3s;
-}
-
-.support-detail p a:hover {
-    color: var(--lime);
-}
-
-.login-hint {
-    margin-top: 35px;
-
-    padding-top: 22px;
-
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-
-    color: var(--light-text);
-    font-size: 14px;
-}
-
-.login-hint a {
-    color: var(--lime);
-    font-weight: 600;
-
-    transition: 0.3s;
-}
-
-.login-hint a:hover {
-    color: var(--green);
-}
-
-
-/* =========================================
-   10. SIGN-UP FORM CONTAINER
-   ========================================= */
-
-.signup-form-container {
-    position: relative;
-
-    padding: 35px;
-
-    background: #0a1c15;
-
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 18px;
-
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-}
-
-.signup-form-container h3 {
-    margin-bottom: 8px;
-
-    font-size: 25px;
-    font-weight: 700;
-}
-
-.form-description {
-    margin-bottom: 28px;
-
-    color: var(--light-text);
-    font-size: 13px;
-}
-
-.signup-form-container label {
+.auth-card label {
     display: block;
 
     margin-bottom: 9px;
@@ -727,7 +265,7 @@ select {
     font-weight: 500;
 }
 
-.signup-form-container input:not([type="checkbox"]) {
+.auth-card input:not([type="checkbox"]) {
     width: 100%;
 
     padding: 13px 15px;
@@ -746,18 +284,14 @@ select {
     transition: 0.3s;
 }
 
-.signup-form-container input::placeholder {
+.auth-card input::placeholder {
     color: #6f9482;
 }
 
-.signup-form-container input:focus {
+.auth-card input:focus {
     border-color: var(--green);
 
     box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.12);
-}
-
-.form-group {
-    margin-top: 22px;
 }
 
 
@@ -804,9 +338,7 @@ select {
 }
 
 
-/* =========================================
-   11. FORM VALIDATION MESSAGES
-   ========================================= */
+/* VALIDATION MESSAGES */
 
 .error-message {
     display: block;
@@ -822,16 +354,14 @@ select {
 }
 
 
-/* =========================================
-   12. TERMS CHECKBOX
-   ========================================= */
+/* TERMS CHECKBOX */
 
 .terms-check {
     display: flex;
     align-items: flex-start;
     gap: 10px;
 
-    margin-top: 25px;
+    margin-top: 22px;
 }
 
 .terms-check input {
@@ -858,9 +388,7 @@ select {
 }
 
 
-/* =========================================
-   13. SUBMIT BUTTON
-   ========================================= */
+/* SUBMIT BUTTON */
 
 .submit-button {
     display: flex;
@@ -949,268 +477,54 @@ select {
 
 
 /* =========================================
-   14. FOOTER
+   5. SWITCH OPTION (sign-up <-> login)
    ========================================= */
 
-.site-footer {
-    margin-top: 60px;
-    padding: 45px 5% 20px;
+.switch-auth {
+    margin-top: 26px;
+    padding-top: 22px;
 
-    background: var(--header-background);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
 
-    border-top: 1px solid rgba(74, 222, 128, 0.2);
+    text-align: center;
 
-    box-shadow: 0 -8px 25px rgba(0, 0, 0, 0.2);
+    color: var(--light-text);
+    font-size: 13px;
 }
 
-.footer-content {
-    display: grid;
-
-    grid-template-columns: repeat(
-        auto-fit,
-        minmax(min(100%, 190px), 1fr)
-    );
-
-    gap: 35px;
-
-    max-width: 1450px;
-    margin: 0 auto 35px;
-}
-
-
-/* FOOTER BRAND */
-
-.footer-logo {
+.switch-link {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
 
-    margin-bottom: 15px;
+    margin-left: 5px;
 
-    color: var(--green);
-
-    font-size: 22px;
-    font-weight: 700;
-    letter-spacing: 2px;
-}
-
-.footer-brand p {
-    max-width: 280px;
-
-    color: var(--light-text);
-
-    font-size: 13px;
-    line-height: 1.7;
-}
-
-
-/* SOCIAL MEDIA ICONS */
-
-.social-icons {
-    display: flex;
-    gap: 12px;
-
-    margin-top: 20px;
-}
-
-.social-icons a {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 38px;
-    height: 38px;
-
-    background: var(--card-background);
-
-    border: 1px solid rgba(74, 222, 128, 0.2);
-    border-radius: 50%;
-
-    color: var(--green);
-
-    font-size: 17px;
+    color: var(--lime);
+    font-weight: 600;
 
     transition: 0.3s;
 }
 
-.social-icons a:hover {
-    background: var(--green);
-    color: var(--dark-text);
-
-    transform: translateY(-4px);
-}
-
-
-/* FOOTER COLUMNS */
-
-.footer-column {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-.footer-column h3 {
-    margin-bottom: 8px;
-
-    color: white;
-    font-size: 16px;
-}
-
-.footer-column a {
-    color: var(--light-text);
-    font-size: 13px;
-
-    transition: 0.3s;
-}
-
-.footer-column a:hover {
-    color: var(--green);
-    transform: translateX(3px);
-}
-
-.footer-column p {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-
-    color: var(--light-text);
-    font-size: 13px;
-}
-
-.footer-column p i {
-    color: var(--green);
-}
-
-
-/* FOOTER COPYRIGHT */
-
-.footer-bottom {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    gap: 15px;
-
-    max-width: 1450px;
-
-    margin: 0 auto;
-    padding-top: 20px;
-
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.footer-bottom p {
-    margin: 0;
-
-    color: var(--light-text);
+.switch-link i {
     font-size: 12px;
+    transition: 0.3s;
 }
 
-.footer-bottom i {
+.switch-link:hover {
     color: var(--green);
 }
 
-
-/* =========================================
-   15. RESPONSIVE DESIGN - MOBILE
-   ========================================= */
-
-@media (max-width: 576px) {
-
-    .site-header {
-        width: 94%;
-        margin-bottom: 25px;
-    }
-
-    .logo {
-        font-size: 21px;
-    }
-
-    .nav-links {
-        gap: 3px;
-    }
-
-    .nav-links a {
-        padding: 9px;
-        font-size: 12px;
-    }
-
-    .account-search {
-        gap: 7px;
-    }
-
-    .account-btn {
-        width: 75px;
-        font-size: 11px;
-    }
-
-    .signup-page {
-        width: 92%;
-    }
-
-    .signup-hero {
-        min-height: 350px;
-
-        padding: 30px 22px;
-
-        margin-bottom: 75px;
-    }
-
-    .hero-content h1 {
-        font-size: 39px;
-    }
-
-    .hero-content > p {
-        font-size: 14px;
-    }
-
-    .hero-perks {
-        gap: 12px;
-    }
-
-    .perk {
-        padding: 13px 14px;
-    }
-
-    .hero-decoration {
-        right: -25px;
-        top: 70%;
-
-        font-size: 120px;
-    }
-
-    .signup-form-section {
-        margin-bottom: 75px;
-        padding: 30px 17px;
-    }
-
-    .signup-form-container {
-        padding: 23px 17px;
-    }
-
-    .form-intro h2 {
-        font-size: 32px;
-    }
-
-    .site-footer {
-        padding: 35px 15px;
-    }
-
-    .footer-bottom {
-        flex-direction: column;
-        text-align: center;
-    }
-
+.switch-link:hover i {
+    transform: translateX(4px);
 }
 
 
 /* =========================================
-   16. STATIC NEON EDGE GLOW (green/lime theme)
+   6. STATIC NEON EDGE GLOW (green/lime theme)
    Painted once - only brightens on hover.
    ========================================= */
 
-.signup-hero::before,
-.signup-form-container::before {
+.auth-card::before {
     content: "";
     position: absolute;
     inset: -2px;
@@ -1238,33 +552,62 @@ select {
     mask-composite: exclude;
     pointer-events: none;
     z-index: -1;
-    opacity: 0.45;
+    opacity: 0.5;
 
     filter: drop-shadow(0 0 6px rgba(74, 222, 128, 0.45));
     transition: opacity 0.3s ease, filter 0.3s ease;
 }
 
 /* Outer glow layer (soft static halo) */
-.signup-hero::after,
-.signup-form-container::after {
+.auth-card::after {
     content: "";
     position: absolute;
-    inset: -10px;
+    inset: -14px;
     border-radius: inherit;
     pointer-events: none;
     z-index: -2;
     background:
-        radial-gradient(120% 120% at 20% 20%, rgba(74, 222, 128, 0.18), transparent 55%),
-        radial-gradient(120% 120% at 80% 80%, rgba(163, 230, 53, 0.12), transparent 60%);
-    opacity: 0.3;
+        radial-gradient(120% 120% at 20% 20%, rgba(74, 222, 128, 0.20), transparent 55%),
+        radial-gradient(120% 120% at 80% 80%, rgba(163, 230, 53, 0.14), transparent 60%);
+    opacity: 0.35;
     transition: opacity 0.3s ease;
 }
 
-.signup-form-container:hover::before {
-    opacity: 0.85;
+.auth-card:hover::before {
+    opacity: 0.9;
     filter: drop-shadow(0 0 12px rgba(74, 222, 128, 0.7));
 }
 
-.signup-form-container:hover::after {
-    opacity: 0.5;
+.auth-card:hover::after {
+    opacity: 0.55;
+}
+
+
+/* =========================================
+   7. RESPONSIVE DESIGN - MOBILE
+   ========================================= */
+
+@media (max-width: 576px) {
+
+    .auth-popup {
+        padding: 20px 12px;
+    }
+
+    .auth-card {
+        padding: 34px 22px;
+        border-radius: 20px;
+    }
+
+    .close-popup {
+        top: 14px;
+        right: 14px;
+
+        width: 32px;
+        height: 32px;
+    }
+
+    .auth-card h1 {
+        font-size: 28px;
+    }
+
 }
