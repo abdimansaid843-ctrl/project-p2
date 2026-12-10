@@ -74,8 +74,16 @@
         </p>
 
 
-        <!-- LOGIN FORM -->
-        <form id="loginForm" novalidate>
+        <!-- LOGIN FORM
+             action = the PHP file that does the real check against MySQL
+             method = POST keeps the password out of the URL (it travels in
+                      the body of the request instead) -->
+        <form
+            id="loginForm"
+            action="../auth/login.php"
+            method="post"
+            novalidate
+        >
 
             <!-- EMAIL -->
             <div class="form-group">
@@ -172,6 +180,45 @@
             ></div>
 
         </form>
+
+
+        <!-- ==============================================================
+             4 ALTERNATIVE LOGIN OPTIONS (currently SIMULATED)
+             Each one is a link to auth/oauth.php?provider=<name>.
+             That file shows a small "simulated consent" screen, then creates
+             or finds the account and logs you in exactly like the form does.
+             ============================================================== -->
+        <div class="social-login">
+
+            <div class="social-divider">
+                <span>or continue with</span>
+            </div>
+
+            <div class="social-buttons">
+
+                <a href="../auth/oauth.php?provider=google" class="social-btn google">
+                    <i class="bi bi-google"></i>
+                    <span>Google</span>
+                </a>
+
+                <a href="../auth/oauth.php?provider=microsoft" class="social-btn microsoft">
+                    <i class="bi bi-microsoft"></i>
+                    <span>Microsoft</span>
+                </a>
+
+                <a href="../auth/oauth.php?provider=github" class="social-btn github">
+                    <i class="bi bi-github"></i>
+                    <span>GitHub</span>
+                </a>
+
+                <a href="../auth/oauth.php?provider=discord" class="social-btn discord">
+                    <i class="bi bi-discord"></i>
+                    <span>Discord</span>
+                </a>
+
+            </div>
+
+        </div>
 
 
         <!-- SWITCH TO SIGN-UP -->

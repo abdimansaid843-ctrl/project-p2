@@ -191,18 +191,16 @@ loginForm.addEventListener("submit", function (event) {
 
 
     // -------------------------------------
-    // SUCCESS FEEDBACK
+    // ALL CHECKS PASSED -> SEND IT TO THE SERVER FOR REAL
     // -------------------------------------
-
-    formFeedback.textContent =
-        "Welcome back! Your login details are valid. Connect a PHP backend to actually sign in to your account.";
-
-    formFeedback.classList.add("success");
-
-
-    // -------------------------------------
-    // REMEMBER ME
-    // -------------------------------------
+    // Until now everything happened in the browser. Now the form actually
+    // POSTs to auth/login.php, which:
+    //     1. looks the email up in the `users` table
+    //     2. checks the typed password against the stored bcrypt hash
+    //     3. starts a PHP session (= "you are logged in")
+    //     4. redirects back to the homepage
+    // Because the page navigates away, nothing written after submit()
+    // would ever be seen - so remember-me is handled BEFORE submitting.
 
     if (rememberMe.checked) {
 
@@ -214,7 +212,59 @@ loginForm.addEventListener("submit", function (event) {
 
     }
 
+    // Native submit(): sends the form to its action attribute and leaves
+    // this page. (Using submit() instead of requestSubmit() also means the
+    // "submit" event is not fired again - no infinite loop.)
+    loginForm.submit();
+
 });
+
+
+/* =========================================
+   6b. ERRORS SENT BACK BY THE SERVER
+   -----------------------------------------
+   auth/login.php cannot show a message itself (this page is plain HTML),
+   so it redirects back with a short code in the URL:
+
+       login/login.html?error=invalid_credentials
+
+   The codes below are the ones auth/login.php / auth/oauth.php can send.
+   ========================================= */
+
+const serverErrorMessages = {
+
+    missing_fields:      "Please fill in both your email and password.",
+
+    invalid_email:       "That does not look like a valid email address.",
+
+    // one single message on purpose: it must NOT be possible to find out
+    // whether an email is registered just by trying to log in
+    invalid_credentials: "Wrong email or password. Please try again.",
+
+    email_taken:         "That email is already in use.",
+
+    email_taken_local:   "That email already has a GameHub account made with " +
+                         "the sign-up form. Please log in with your password " +
+                         "instead.",
+
+    unknown_provider:    "That sign-in provider is not supported.",
+
+    db_error:            "Could not reach the database. Make sure MySQL is " +
+                         "running in WAMP and database/setup.php has been " +
+                         "opened once."
+
+};
+
+const serverError = new URLSearchParams(window.location.search).get("error");
+
+if (serverError && formFeedback) {
+
+    formFeedback.textContent =
+        serverErrorMessages[serverError] || "Something went wrong, please try again.";
+
+    formFeedback.classList.add("error");
+
+}
 
 
 /* =========================================

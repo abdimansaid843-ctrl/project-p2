@@ -74,8 +74,16 @@
         </p>
 
 
-        <!-- SIGN-UP FORM -->
-        <form id="signupForm" novalidate>
+        <!-- SIGN-UP FORM
+             action = the PHP file that validates everything again, hashes
+                      the password and INSERTs the new account into MySQL
+             method = POST keeps the password out of the URL -->
+        <form
+            id="signupForm"
+            action="../auth/register.php"
+            method="post"
+            novalidate
+        >
 
             <!-- FULL NAME -->
             <div class="form-group">
@@ -190,6 +198,7 @@
                 <input
                     type="checkbox"
                     id="termsCheck"
+                    name="terms"
                     required
                 >
 

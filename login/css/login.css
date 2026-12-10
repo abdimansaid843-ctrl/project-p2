@@ -646,7 +646,125 @@ input {
 
 
 /* =========================================
-   7. RESPONSIVE DESIGN - MOBILE
+   7. ALTERNATIVE LOGIN BUTTONS
+   (Google / Microsoft / GitHub / Discord - see auth/oauth.php)
+   ========================================= */
+
+.social-login {
+    margin-top: 26px;
+}
+
+
+/* the thin line with the "or continue with" label in the middle */
+
+.social-divider {
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+    margin-bottom: 18px;
+}
+
+.social-divider::before,
+.social-divider::after {
+    content: "";
+    flex: 1;
+
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.18)
+    );
+}
+
+.social-divider::after {
+    background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.18),
+        transparent
+    );
+}
+
+.social-divider span {
+    color: var(--muted-text);
+    font-size: 12px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+
+/* 2 x 2 grid of provider buttons (1 column on phones) */
+
+.social-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 12px;
+}
+
+.social-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    padding: 13px 12px;
+
+    background: rgba(255, 255, 255, 0.05);
+
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 11px;
+
+    color: var(--light-text);
+    font-size: 13px;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    transition: 0.3s;
+}
+
+.social-btn i {
+    font-size: 17px;
+}
+
+.social-btn:hover {
+    background: var(--light-bg);
+    border-color: var(--cyan);
+    color: #fff;
+
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(34, 211, 238, 0.2);
+}
+
+/* each provider keeps its own brand colour on hover */
+.social-btn.google:hover {
+    border-color: #ea4335;
+    box-shadow: 0 8px 20px rgba(234, 67, 53, 0.25);
+}
+
+.social-btn.microsoft:hover {
+    border-color: #00a4ef;
+    box-shadow: 0 8px 20px rgba(0, 164, 239, 0.25);
+}
+
+.social-btn.github:hover {
+    border-color: #f0f6fc;
+    box-shadow: 0 8px 20px rgba(240, 246, 252, 0.18);
+}
+
+.social-btn.discord:hover {
+    border-color: #5865f2;
+    box-shadow: 0 8px 20px rgba(88, 101, 242, 0.3);
+}
+
+
+/* =========================================
+   8. RESPONSIVE DESIGN - MOBILE
    ========================================= */
 
 @media (max-width: 576px) {

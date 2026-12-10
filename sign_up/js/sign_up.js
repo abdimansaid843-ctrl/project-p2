@@ -273,19 +273,65 @@ signupForm.addEventListener("submit", function (event) {
 
 
     // -------------------------------------
-    // SUCCESS FEEDBACK
+    // ALL CHECKS PASSED -> CREATE THE ACCOUNT FOR REAL
     // -------------------------------------
+    // The form now really POSTs to auth/register.php, which:
+    //     1. re-validates everything (the browser can be bypassed)
+    //     2. checks that the email is not already used
+    //     3. hashes the password with bcrypt  (never stores plain text)
+    //     4. INSERTs the new row into the `users` table
+    //     5. starts a PHP session and redirects to the homepage
+    // The page navigates away, so there is nothing to "reset" afterwards.
 
-    formFeedback.textContent =
-        "Your account details are valid! Connect a PHP backend to actually create the account.";
-
-    formFeedback.classList.add("success");
-
-
-    // RESET FORM AFTER SUCCESS
-    signupForm.reset();
+    signupForm.submit();
 
 });
+
+
+/* =========================================
+   6b. ERRORS SENT BACK BY THE SERVER
+   -----------------------------------------
+   auth/register.php cannot show a message itself (this page is plain HTML),
+   so it redirects back with a short code in the URL:
+
+       sign_up/sign_up.html?error=email_taken
+
+   The codes below are the ones auth/register.php can send.
+   ========================================= */
+
+const serverErrorMessages = {
+
+    missing_fields:    "Please fill in every required field.",
+
+    name_short:        "Your name must be at least 2 characters long.",
+
+    invalid_email:     "That does not look like a valid email address.",
+
+    weak_password:     "Your password must be at least 8 characters long.",
+
+    password_mismatch: "The two passwords do not match.",
+
+    terms_required:    "You have to agree to the terms of service.",
+
+    email_taken:       "That email address is already registered. Try logging in instead.",
+
+    hash_failed:       "Something went wrong while securing your password. Please try again.",
+
+    db_error:          "Could not reach the database. Make sure MySQL is running " +
+                       "in WAMP and database/setup.php has been opened once."
+
+};
+
+const serverError = new URLSearchParams(window.location.search).get("error");
+
+if (serverError && formFeedback) {
+
+    formFeedback.textContent =
+        serverErrorMessages[serverError] || "Something went wrong, please try again.";
+
+    formFeedback.classList.add("error");
+
+}
 
 
 /* =========================================
