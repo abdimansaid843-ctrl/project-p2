@@ -536,6 +536,51 @@ input {
 }
 
 
+/* QUICK LINKS TO THE REST OF THE WEBSITE */
+
+.popup-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    gap: 8px;
+
+    margin-top: 20px;
+}
+
+.popup-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 8px 13px;
+
+    background: rgba(255, 255, 255, 0.05);
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 20px;
+
+    color: var(--light-text);
+
+    font-size: 12px;
+    font-weight: 500;
+
+    transition: 0.3s;
+}
+
+.popup-links a i {
+    font-size: 13px;
+}
+
+.popup-links a:hover {
+    background: rgba(34, 211, 238, 0.12);
+    border-color: var(--cyan);
+    color: var(--cyan);
+
+    transform: translateY(-2px);
+}
+
+
 /* =========================================
    6. STATIC NEON EDGE GLOW (teal/cyan theme)
    Painted once - only brightens on hover.
