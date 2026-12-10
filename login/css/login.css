@@ -1,0 +1,1293 @@
+
+/* =========================================
+   1. GLOBAL SETTINGS
+   ========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* LOGIN PAGE COLOR SCHEME (dark teal / cyan) */
+    --page-background: #08131a;
+    --header-background: #0c1b24;
+
+    --section-background: #0e212c;
+    --card-background: #102a36;
+    --input-background: #0a1a23;
+
+    --cyan: #22d3ee;
+    --dark-cyan: #0891b2;
+
+    --teal: #2dd4bf;
+    --dark-teal: #0d9488;
+
+    --white: #f0fbff;
+    --light-text: #9fbac7;
+    --dark-text: #08131a;
+
+    --border-color: rgba(34, 211, 238, 0.2);
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 120px;
+}
+
+body {
+    font-family: "Rubik", sans-serif;
+    background: var(--page-background); /* base page color (teal/cyan theme) */
+    color: var(--white);
+    min-height: 100vh;
+    position: relative; /* needed for animated background layers */
+    overflow-x: hidden;
+}
+
+/* STATIC PAGE BACKGROUND GLOW (teal/cyan theme to match login page)
+   Painted once and never repainted, so the page stays smooth. */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    inset: -10%;
+    pointer-events: none;
+    z-index: -3;
+}
+
+body::before {
+    background:
+        radial-gradient(650px circle at 12% 15%, rgba(34, 211, 238, 0.16), transparent 60%),
+        radial-gradient(520px circle at 85% 20%, rgba(45, 212, 191, 0.12), transparent 62%),
+        radial-gradient(420px circle at 75% 80%, rgba(8, 145, 178, 0.12), transparent 65%);
+    filter: blur(12px);
+    opacity: 0.35;
+}
+
+body::after {
+    background:
+        radial-gradient(520px circle at 25% 75%, rgba(45, 212, 191, 0.10), transparent 62%),
+        radial-gradient(460px circle at 70% 65%, rgba(34, 211, 238, 0.12), transparent 64%);
+    filter: blur(18px);
+    opacity: 0.2;
+}
+
+a {
+    text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+    font-family: inherit;
+}
+
+
+/* =========================================
+   2. NAVIGATION - LIQUID GLASS
+   ========================================= */
+
+.site-header {
+    position: sticky;
+    top: 10px;
+    z-index: 1000;
+
+    width: 96%;
+    margin: 10px auto 35px;
+    padding: 15px 10px;
+
+    background: rgba(12, 27, 36, 0.78);
+
+    backdrop-filter: blur(15px) saturate(180%);
+    -webkit-backdrop-filter: blur(15px) saturate(180%);
+
+    border: 1px solid rgba(34, 211, 238, 0.2);
+    border-radius: 22px;
+
+    box-shadow:
+        0 8px 30px rgba(0, 0, 0, 0.4),
+        inset 0 1px 1px rgba(255, 255, 255, 0.12);
+
+    overflow: hidden;
+}
+
+.site-header::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 8%;
+    right: 8%;
+
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(34, 211, 238, 0.8),
+        transparent
+    );
+
+    pointer-events: none;
+}
+
+
+/* =========================================
+   3. WEBSITE LOGO
+   ========================================= */
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 2px;
+
+    white-space: nowrap;
+
+    /* STATIC NEON LOGO: colour sits still, glow comes from text-shadow */
+    background: linear-gradient(90deg, #22d3ee 0%, #2dd4bf 50%, #22d3ee 100%);
+    background-size: 200% auto;
+    background-position: center;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+
+    text-shadow:
+        0 0 5px rgba(34, 211, 238, 0.5),
+        0 0 15px rgba(34, 211, 238, 0.3);
+
+    transition: text-shadow 0.3s ease;
+}
+
+.logo i {
+    font-size: 27px;
+    color: inherit; /* keeps icon inside the gradient text */
+}
+
+/* OPPOSITE GRADIENT ON HOVER */
+.logo:hover {
+    background-image: linear-gradient(90deg, #2dd4bf 0%, #22d3ee 50%, #2dd4bf 100%);
+    text-shadow:
+        0 0 8px rgba(45, 212, 191, 0.35),
+        0 0 16px rgba(34, 211, 238, 0.25);
+}
+
+
+/* =========================================
+   4. NAVIGATION MENU
+   ========================================= */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 8px 5px 12px;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    white-space: nowrap;
+
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: var(--cyan) transparent;
+
+    -webkit-overflow-scrolling: touch;
+}
+
+.nav-links::-webkit-scrollbar {
+    height: 4px;
+}
+
+.nav-links::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.nav-links::-webkit-scrollbar-thumb {
+    background: var(--cyan);
+    border-radius: 20px;
+}
+
+.nav-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    flex-shrink: 0;
+
+    padding: 10px 12px;
+
+    color: rgba(255, 255, 255, 0.9);
+
+    font-size: 13px;
+    font-weight: 500;
+
+    border: 1px solid transparent;
+    border-radius: 20px;
+
+    /* ONLY THE PROPERTIES THAT ACTUALLY CHANGE ON HOVER */
+    transition:
+        color 0.3s ease,
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.nav-links a i {
+    font-size: 15px;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: white;
+
+    background: rgba(34, 211, 238, 0.18);
+    border-color: rgba(34, 211, 238, 0.35);
+
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.1),
+        0 3px 12px rgba(34, 211, 238, 0.15);
+}
+
+.nav-divider {
+    flex-shrink: 0;
+
+    width: 1px;
+    height: 25px;
+
+    margin: 0 5px;
+
+    background: rgba(255, 255, 255, 0.2);
+}
+
+
+/* =========================================
+   5. ACCOUNT BUTTONS
+   ========================================= */
+
+.account-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+}
+
+.account-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+
+    flex-shrink: 0;
+}
+
+.account-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    width: 85px;
+    padding: 8px 6px;
+
+    border-radius: 20px;
+
+    color: white;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    white-space: nowrap;
+
+    transition: 0.3s;
+}
+
+.login-btn {
+    background: var(--dark-cyan);
+    border: 1px solid var(--dark-cyan);
+}
+
+.login-btn:hover,
+.login-btn.active {
+    background: var(--cyan);
+    border-color: var(--cyan);
+    color: var(--dark-text);
+
+    box-shadow: 0 0 10px rgba(34, 211, 238, 0.35);
+}
+
+.signup-btn {
+    background: rgba(45, 212, 191, 0.1);
+    border: 1px solid var(--teal);
+}
+
+.signup-btn:hover {
+    background: var(--teal);
+    color: var(--dark-text);
+}
+
+
+/* =========================================
+   6. SEARCH BAR
+   ========================================= */
+
+.search-form {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    width: 100%;
+    min-width: 0;
+}
+
+.search-form input {
+    width: 100%;
+    min-width: 0;
+
+    padding: 10px 13px;
+
+    background: rgba(255, 255, 255, 0.06);
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+
+    color: white;
+
+    font-size: 12px;
+    outline: none;
+
+    transition: 0.3s;
+}
+
+.search-form input::placeholder {
+    color: var(--light-text);
+}
+
+.search-form input:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 8px rgba(34, 211, 238, 0.25);
+}
+
+.search-form button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 10px 13px;
+
+    background: var(--dark-cyan);
+
+    border: 1px solid var(--dark-cyan);
+    border-radius: 20px;
+
+    color: white;
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.search-form button:hover {
+    background: var(--cyan);
+    color: var(--dark-text);
+    box-shadow: 0 0 10px rgba(34, 211, 238, 0.35);
+}
+
+
+/* =========================================
+   7. LOGIN PAGE GENERAL
+   ========================================= */
+
+.login-page {
+    width: 92%;
+    max-width: 1450px;
+
+    margin: 0 auto;
+}
+
+.section-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    color: var(--cyan);
+
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+
+/* =========================================
+   8. LOGIN HERO
+   ========================================= */
+
+.login-hero {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    min-height: 390px;
+
+    padding: 65px;
+
+    margin-bottom: 100px;
+
+    background:
+        radial-gradient(
+            circle at 85% 30%,
+            rgba(34, 211, 238, 0.2),
+            transparent 35%
+        ),
+        linear-gradient(
+            120deg,
+            #0e212c,
+            #10293a,
+            #0d3140
+        );
+
+    border: 1px solid var(--border-color);
+    border-radius: 25px;
+
+    overflow: hidden;
+
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+
+    max-width: 650px;
+}
+
+.hero-content h1 {
+    margin: 20px 0;
+
+    font-size: clamp(38px, 6vw, 65px);
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.hero-content h1 span {
+    color: var(--cyan);
+
+    text-shadow: 0 0 20px rgba(34, 211, 238, 0.35);
+}
+
+.hero-content > p {
+    max-width: 550px;
+
+    margin-bottom: 28px;
+
+    color: var(--light-text);
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* HERO PERKS (login benefits) */
+
+.hero-perks {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    max-width: 480px;
+}
+
+.perk {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+
+    padding: 15px 18px;
+
+    background: rgba(10, 26, 35, 0.6);
+
+    border: 1px solid rgba(34, 211, 238, 0.15);
+    border-radius: 14px;
+}
+
+.perk > i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+
+    flex-shrink: 0;
+
+    background: rgba(34, 211, 238, 0.13);
+
+    border-radius: 11px;
+
+    color: var(--cyan);
+    font-size: 19px;
+}
+
+.perk h4 {
+    margin-bottom: 3px;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.perk p {
+    margin: 0;
+
+    color: var(--light-text);
+    font-size: 12.5px;
+    line-height: 1.6;
+}
+
+.hero-decoration {
+    position: absolute;
+
+    right: 10%;
+    top: 50%;
+
+    transform: translateY(-50%) rotate(-15deg);
+
+    color: rgba(34, 211, 238, 0.12);
+
+    font-size: 230px;
+
+    filter: drop-shadow(0 0 30px rgba(34, 211, 238, 0.15));
+
+    pointer-events: none;
+}
+
+
+/* =========================================
+   9. LOGIN FORM SECTION
+   ========================================= */
+
+.login-form-section {
+    margin-bottom: 110px;
+    padding: 60px 45px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(14, 33, 44, 0.95),
+            rgba(13, 40, 52, 0.95)
+        );
+
+    border: 1px solid var(--border-color);
+    border-radius: 25px;
+}
+
+.form-intro h2 {
+    margin: 20px 0;
+
+    font-size: clamp(30px, 4vw, 43px);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.form-intro h2 span {
+    color: var(--cyan);
+}
+
+.form-intro > p {
+    margin-bottom: 35px;
+
+    color: var(--light-text);
+
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.support-detail {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+
+    margin-bottom: 25px;
+}
+
+.support-detail > i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 43px;
+    height: 43px;
+
+    flex-shrink: 0;
+
+    background: rgba(45, 212, 191, 0.1);
+
+    border-radius: 12px;
+
+    color: var(--teal);
+    font-size: 20px;
+}
+
+.support-detail h4 {
+    margin-bottom: 5px;
+
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.support-detail p {
+    margin: 0;
+
+    color: var(--light-text);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.support-detail p a {
+    color: var(--cyan);
+    font-weight: 600;
+
+    transition: 0.3s;
+}
+
+.support-detail p a:hover {
+    color: var(--teal);
+}
+
+.signup-hint {
+    margin-top: 35px;
+
+    padding-top: 22px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+
+    color: var(--light-text);
+    font-size: 14px;
+}
+
+.signup-hint a {
+    color: var(--teal);
+    font-weight: 600;
+
+    transition: 0.3s;
+}
+
+.signup-hint a:hover {
+    color: var(--cyan);
+}
+
+
+/* =========================================
+   10. LOGIN FORM CONTAINER
+   ========================================= */
+
+.login-form-container {
+    position: relative;
+
+    padding: 35px;
+
+    background: #0a1a23;
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.login-form-container h3 {
+    margin-bottom: 8px;
+
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.form-description {
+    margin-bottom: 28px;
+
+    color: var(--light-text);
+    font-size: 13px;
+}
+
+.login-form-container label {
+    display: block;
+
+    margin-bottom: 9px;
+
+    color: white;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.login-form-container input:not([type="checkbox"]) {
+    width: 100%;
+
+    padding: 13px 15px;
+
+    background: var(--input-background);
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+
+    color: white;
+
+    font-size: 13px;
+
+    outline: none;
+
+    transition: 0.3s;
+}
+
+.login-form-container input::placeholder {
+    color: #6f8b98;
+}
+
+.login-form-container input:focus {
+    border-color: var(--cyan);
+
+    box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.12);
+}
+
+.form-group {
+    margin-top: 22px;
+}
+
+
+/* PASSWORD FIELD WITH TOGGLE BUTTON */
+
+.password-field {
+    position: relative;
+}
+
+.password-field input {
+    padding-right: 48px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+
+    background: transparent;
+
+    border: none;
+    border-radius: 9px;
+
+    color: var(--light-text);
+    font-size: 16px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.toggle-password:hover {
+    background: rgba(34, 211, 238, 0.12);
+    color: var(--cyan);
+}
+
+
+/* =========================================
+   11. FORM VALIDATION MESSAGES
+   ========================================= */
+
+.error-message {
+    display: block;
+
+    margin-top: 6px;
+
+    color: #fb7185;
+    font-size: 11px;
+}
+
+.invalid-field {
+    border-color: #fb7185 !important;
+}
+
+
+/* =========================================
+   12. LOGIN OPTIONS
+   ========================================= */
+
+.login-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    margin-top: 20px;
+}
+
+.remember-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.remember-check input {
+    width: 16px;
+    height: 16px;
+
+    flex-shrink: 0;
+
+    accent-color: var(--cyan);
+    cursor: pointer;
+}
+
+.remember-check label {
+    margin: 0;
+
+    color: var(--light-text) !important;
+
+    font-size: 12px !important;
+
+    cursor: pointer;
+}
+
+.forgot-link {
+    color: var(--teal);
+    font-size: 12px;
+    font-weight: 600;
+
+    transition: 0.3s;
+}
+
+.forgot-link:hover {
+    color: var(--cyan);
+}
+
+
+/* =========================================
+   13. SUBMIT BUTTON
+   ========================================= */
+
+.submit-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    width: 100%;
+
+    margin-top: 25px;
+    padding: 15px;
+
+    background: linear-gradient(
+        135deg,
+        var(--dark-cyan),
+        var(--cyan)
+    );
+
+    border: none;
+    border-radius: 10px;
+
+    color: var(--dark-text);
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.submit-button:hover {
+    transform: translateY(-3px);
+
+    box-shadow: 0 8px 20px rgba(34, 211, 238, 0.3);
+}
+
+.submit-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.submit-button i {
+    transition: 0.3s;
+}
+
+.submit-button:hover i {
+    transform: translateX(4px);
+}
+
+
+/* FORM FEEDBACK */
+
+.form-feedback {
+    display: none;
+
+    margin-top: 18px;
+    padding: 13px;
+
+    border-radius: 9px;
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.form-feedback.success {
+    display: block;
+
+    background: rgba(34, 197, 94, 0.1);
+
+    border: 1px solid rgba(34, 197, 94, 0.3);
+
+    color: #86efac;
+}
+
+.form-feedback.error {
+    display: block;
+
+    background: rgba(251, 113, 133, 0.1);
+
+    border: 1px solid rgba(251, 113, 133, 0.3);
+
+    color: #fda4af;
+}
+
+
+/* =========================================
+   14. FOOTER
+   ========================================= */
+
+.site-footer {
+    margin-top: 60px;
+    padding: 45px 5% 20px;
+
+    background: var(--header-background);
+
+    border-top: 1px solid rgba(34, 211, 238, 0.2);
+
+    box-shadow: 0 -8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.footer-content {
+    display: grid;
+
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 190px), 1fr)
+    );
+
+    gap: 35px;
+
+    max-width: 1450px;
+    margin: 0 auto 35px;
+}
+
+
+/* FOOTER BRAND */
+
+.footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-bottom: 15px;
+
+    color: var(--cyan);
+
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.footer-brand p {
+    max-width: 280px;
+
+    color: var(--light-text);
+
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* SOCIAL MEDIA ICONS */
+
+.social-icons {
+    display: flex;
+    gap: 12px;
+
+    margin-top: 20px;
+}
+
+.social-icons a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+
+    background: var(--card-background);
+
+    border: 1px solid rgba(34, 211, 238, 0.2);
+    border-radius: 50%;
+
+    color: var(--cyan);
+
+    font-size: 17px;
+
+    transition: 0.3s;
+}
+
+.social-icons a:hover {
+    background: var(--cyan);
+    color: var(--dark-text);
+
+    transform: translateY(-4px);
+}
+
+
+/* FOOTER COLUMNS */
+
+.footer-column {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-column h3 {
+    margin-bottom: 8px;
+
+    color: white;
+    font-size: 16px;
+}
+
+.footer-column a {
+    color: var(--light-text);
+    font-size: 13px;
+
+    transition: 0.3s;
+}
+
+.footer-column a:hover {
+    color: var(--cyan);
+    transform: translateX(3px);
+}
+
+.footer-column p {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: var(--light-text);
+    font-size: 13px;
+}
+
+.footer-column p i {
+    color: var(--cyan);
+}
+
+
+/* FOOTER COPYRIGHT */
+
+.footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    max-width: 1450px;
+
+    margin: 0 auto;
+    padding-top: 20px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-bottom p {
+    margin: 0;
+
+    color: var(--light-text);
+    font-size: 12px;
+}
+
+.footer-bottom i {
+    color: var(--cyan);
+}
+
+
+/* =========================================
+   15. RESPONSIVE DESIGN - MOBILE
+   ========================================= */
+
+@media (max-width: 576px) {
+
+    .site-header {
+        width: 94%;
+        margin-bottom: 25px;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .nav-links {
+        gap: 3px;
+    }
+
+    .nav-links a {
+        padding: 9px;
+        font-size: 12px;
+    }
+
+    .account-search {
+        gap: 7px;
+    }
+
+    .account-btn {
+        width: 75px;
+        font-size: 11px;
+    }
+
+    .login-page {
+        width: 92%;
+    }
+
+    .login-hero {
+        min-height: 350px;
+
+        padding: 30px 22px;
+
+        margin-bottom: 75px;
+    }
+
+    .hero-content h1 {
+        font-size: 39px;
+    }
+
+    .hero-content > p {
+        font-size: 14px;
+    }
+
+    .hero-perks {
+        gap: 12px;
+    }
+
+    .perk {
+        padding: 13px 14px;
+    }
+
+    .hero-decoration {
+        right: -25px;
+        top: 70%;
+
+        font-size: 120px;
+    }
+
+    .login-form-section {
+        margin-bottom: 75px;
+        padding: 30px 17px;
+    }
+
+    .login-form-container {
+        padding: 23px 17px;
+    }
+
+    .form-intro h2 {
+        font-size: 32px;
+    }
+
+    .login-options {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+    .site-footer {
+        padding: 35px 15px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+
+}
+
+
+/* =========================================
+   16. STATIC NEON EDGE GLOW (teal/cyan theme)
+   Painted once - only brightens on hover.
+   ========================================= */
+
+.login-hero::before,
+.login-form-container::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    padding: 2px;
+    background:
+        conic-gradient(
+            from 215deg,
+            rgba(34, 211, 238, 0.04) 0%,
+            rgba(34, 211, 238, 0.10) 12%,
+            rgba(34, 211, 238, 0.95) 18%,
+            rgba(45, 212, 191, 0.60) 24%,
+            rgba(34, 211, 238, 0.08) 32%,
+            rgba(34, 211, 238, 0.03) 55%,
+            rgba(45, 212, 191, 0.80) 72%,
+            rgba(34, 211, 238, 0.05) 100%
+        );
+    -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0.45;
+
+    filter: drop-shadow(0 0 6px rgba(34, 211, 238, 0.45));
+    transition: opacity 0.3s ease, filter 0.3s ease;
+}
+
+/* Outer glow layer (soft static halo) */
+.login-hero::after,
+.login-form-container::after {
+    content: "";
+    position: absolute;
+    inset: -10px;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: -2;
+    background:
+        radial-gradient(120% 120% at 20% 20%, rgba(34, 211, 238, 0.18), transparent 55%),
+        radial-gradient(120% 120% at 80% 80%, rgba(45, 212, 191, 0.12), transparent 60%);
+    opacity: 0.3;
+    transition: opacity 0.3s ease;
+}
+
+.login-form-container:hover::before {
+    opacity: 0.85;
+    filter: drop-shadow(0 0 12px rgba(34, 211, 238, 0.7));
+}
+
+.login-form-container:hover::after {
+    opacity: 0.5;
+}
