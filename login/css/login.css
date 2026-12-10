@@ -1,0 +1,636 @@
+
+/* =========================================
+   1. GLOBAL SETTINGS
+   ========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* LOGIN POPUP COLOR SCHEME (dark teal / cyan) */
+    --page-background: #08131a;
+    --header-background: #0c1b24;
+
+    --section-background: #0e212c;
+    --card-background: #102a36;
+    --input-background: #0a1a23;
+
+    --cyan: #22d3ee;
+    --dark-cyan: #0891b2;
+
+    --teal: #2dd4bf;
+    --dark-teal: #0d9488;
+
+    --white: #f0fbff;
+    --light-text: #9fbac7;
+    --dark-text: #08131a;
+
+    --border-color: rgba(34, 211, 238, 0.2);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Rubik", sans-serif;
+    background: var(--page-background); /* base page color (teal/cyan theme) */
+    color: var(--white);
+    min-height: 100vh;
+    position: relative; /* needed for background layers */
+    overflow-x: hidden;
+}
+
+/* THE POPUP FILLS THE WHOLE WINDOW - nothing else is visible */
+.auth-popup {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 100vh;
+
+    padding: 30px 15px;
+}
+
+/* STATIC PAGE BACKGROUND GLOW (teal/cyan theme)
+   Painted once and never repainted, so the page stays smooth. */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    inset: -10%;
+    pointer-events: none;
+    z-index: -3;
+}
+
+body::before {
+    background:
+        radial-gradient(650px circle at 12% 15%, rgba(34, 211, 238, 0.20), transparent 60%),
+        radial-gradient(520px circle at 85% 20%, rgba(45, 212, 191, 0.15), transparent 62%),
+        radial-gradient(420px circle at 75% 80%, rgba(8, 145, 178, 0.15), transparent 65%);
+    filter: blur(12px);
+    opacity: 0.4;
+}
+
+body::after {
+    background:
+        radial-gradient(520px circle at 25% 75%, rgba(45, 212, 191, 0.12), transparent 62%),
+        radial-gradient(460px circle at 70% 65%, rgba(34, 211, 238, 0.14), transparent 64%);
+    filter: blur(18px);
+    opacity: 0.25;
+}
+
+a {
+    text-decoration: none;
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+
+/* =========================================
+   2. AUTH POPUP CARD
+   ========================================= */
+
+.auth-card {
+    position: relative;
+
+    width: 100%;
+    max-width: 470px;
+
+    padding: 42px 38px;
+
+    background:
+        radial-gradient(
+            circle at 85% 5%,
+            rgba(34, 211, 238, 0.14),
+            transparent 45%
+        ),
+        linear-gradient(
+            160deg,
+            rgba(16, 42, 54, 0.96),
+            rgba(10, 26, 35, 0.96)
+        );
+
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+
+    box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.5),
+        inset 0 1px 1px rgba(255, 255, 255, 0.08);
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+
+/* CLOSE BUTTON (top-right corner of the popup) */
+
+.close-popup {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+
+    background: rgba(255, 255, 255, 0.06);
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 50%;
+
+    color: var(--light-text);
+    font-size: 15px;
+
+    transition: 0.3s;
+}
+
+.close-popup:hover {
+    background: rgba(34, 211, 238, 0.15);
+    border-color: var(--cyan);
+    color: var(--cyan);
+
+    transform: rotate(90deg);
+}
+
+
+/* POPUP BRAND */
+
+.auth-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-bottom: 22px;
+
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 2px;
+
+    white-space: nowrap;
+
+    /* STATIC NEON LOGO: colour sits still, glow comes from text-shadow */
+    background: linear-gradient(90deg, #22d3ee 0%, #2dd4bf 50%, #22d3ee 100%);
+    background-size: 200% auto;
+    background-position: center;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+
+    text-shadow:
+        0 0 5px rgba(34, 211, 238, 0.5),
+        0 0 15px rgba(34, 211, 238, 0.3);
+
+    transition: text-shadow 0.3s ease;
+}
+
+.auth-logo i {
+    font-size: 25px;
+    color: inherit; /* keeps icon inside the gradient text */
+}
+
+.auth-logo:hover {
+    background-image: linear-gradient(90deg, #2dd4bf 0%, #22d3ee 50%, #2dd4bf 100%);
+    text-shadow:
+        0 0 8px rgba(45, 212, 191, 0.35),
+        0 0 16px rgba(34, 211, 238, 0.25);
+}
+
+
+/* =========================================
+   3. POPUP HEADING
+   ========================================= */
+
+.section-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    color: var(--cyan);
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.auth-card h1 {
+    margin: 14px 0 12px;
+
+    font-size: clamp(28px, 7vw, 36px);
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+.auth-card h1 span {
+    color: var(--cyan);
+
+    text-shadow: 0 0 20px rgba(34, 211, 238, 0.35);
+}
+
+.auth-description {
+    margin-bottom: 26px;
+
+    color: var(--light-text);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   4. LOGIN FORM
+   ========================================= */
+
+.form-group {
+    margin-top: 18px;
+}
+
+.auth-card label {
+    display: block;
+
+    margin-bottom: 9px;
+
+    color: white;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.auth-card input:not([type="checkbox"]) {
+    width: 100%;
+
+    padding: 13px 15px;
+
+    background: var(--input-background);
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+
+    color: white;
+
+    font-size: 13px;
+
+    outline: none;
+
+    transition: 0.3s;
+}
+
+.auth-card input::placeholder {
+    color: #6f8b98;
+}
+
+.auth-card input:focus {
+    border-color: var(--cyan);
+
+    box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.12);
+}
+
+
+/* PASSWORD FIELD WITH TOGGLE BUTTON */
+
+.password-field {
+    position: relative;
+}
+
+.password-field input {
+    padding-right: 48px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+
+    background: transparent;
+
+    border: none;
+    border-radius: 9px;
+
+    color: var(--light-text);
+    font-size: 16px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.toggle-password:hover {
+    background: rgba(34, 211, 238, 0.12);
+    color: var(--cyan);
+}
+
+
+/* VALIDATION MESSAGES */
+
+.error-message {
+    display: block;
+
+    margin-top: 6px;
+
+    color: #fb7185;
+    font-size: 11px;
+}
+
+.invalid-field {
+    border-color: #fb7185 !important;
+}
+
+
+/* LOGIN OPTIONS */
+
+.login-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    margin-top: 20px;
+}
+
+.remember-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.remember-check input {
+    width: 16px;
+    height: 16px;
+
+    flex-shrink: 0;
+
+    accent-color: var(--cyan);
+    cursor: pointer;
+}
+
+.remember-check label {
+    margin: 0;
+
+    color: var(--light-text) !important;
+
+    font-size: 12px !important;
+
+    cursor: pointer;
+}
+
+.forgot-link {
+    color: var(--teal);
+    font-size: 12px;
+    font-weight: 600;
+
+    transition: 0.3s;
+}
+
+.forgot-link:hover {
+    color: var(--cyan);
+}
+
+
+/* SUBMIT BUTTON */
+
+.submit-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    width: 100%;
+
+    margin-top: 25px;
+    padding: 15px;
+
+    background: linear-gradient(
+        135deg,
+        var(--dark-cyan),
+        var(--cyan)
+    );
+
+    border: none;
+    border-radius: 10px;
+
+    color: var(--dark-text);
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.submit-button:hover {
+    transform: translateY(-3px);
+
+    box-shadow: 0 8px 20px rgba(34, 211, 238, 0.3);
+}
+
+.submit-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.submit-button i {
+    transition: 0.3s;
+}
+
+.submit-button:hover i {
+    transform: translateX(4px);
+}
+
+
+/* FORM FEEDBACK */
+
+.form-feedback {
+    display: none;
+
+    margin-top: 18px;
+    padding: 13px;
+
+    border-radius: 9px;
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.form-feedback.success {
+    display: block;
+
+    background: rgba(34, 197, 94, 0.1);
+
+    border: 1px solid rgba(34, 197, 94, 0.3);
+
+    color: #86efac;
+}
+
+.form-feedback.error {
+    display: block;
+
+    background: rgba(251, 113, 133, 0.1);
+
+    border: 1px solid rgba(251, 113, 133, 0.3);
+
+    color: #fda4af;
+}
+
+
+/* =========================================
+   5. SWITCH OPTION (login <-> sign-up)
+   ========================================= */
+
+.switch-auth {
+    margin-top: 26px;
+    padding-top: 22px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+
+    text-align: center;
+
+    color: var(--light-text);
+    font-size: 13px;
+}
+
+.switch-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    margin-left: 5px;
+
+    color: var(--teal);
+    font-weight: 600;
+
+    transition: 0.3s;
+}
+
+.switch-link i {
+    font-size: 12px;
+    transition: 0.3s;
+}
+
+.switch-link:hover {
+    color: var(--cyan);
+}
+
+.switch-link:hover i {
+    transform: translateX(4px);
+}
+
+
+/* =========================================
+   6. STATIC NEON EDGE GLOW (teal/cyan theme)
+   Painted once - only brightens on hover.
+   ========================================= */
+
+.auth-card::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    padding: 2px;
+    background:
+        conic-gradient(
+            from 215deg,
+            rgba(34, 211, 238, 0.04) 0%,
+            rgba(34, 211, 238, 0.10) 12%,
+            rgba(34, 211, 238, 0.95) 18%,
+            rgba(45, 212, 191, 0.60) 24%,
+            rgba(34, 211, 238, 0.08) 32%,
+            rgba(34, 211, 238, 0.03) 55%,
+            rgba(45, 212, 191, 0.80) 72%,
+            rgba(34, 211, 238, 0.05) 100%
+        );
+    -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0.5;
+
+    filter: drop-shadow(0 0 6px rgba(34, 211, 238, 0.45));
+    transition: opacity 0.3s ease, filter 0.3s ease;
+}
+
+/* Outer glow layer (soft static halo) */
+.auth-card::after {
+    content: "";
+    position: absolute;
+    inset: -14px;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: -2;
+    background:
+        radial-gradient(120% 120% at 20% 20%, rgba(34, 211, 238, 0.20), transparent 55%),
+        radial-gradient(120% 120% at 80% 80%, rgba(45, 212, 191, 0.14), transparent 60%);
+    opacity: 0.35;
+    transition: opacity 0.3s ease;
+}
+
+.auth-card:hover::before {
+    opacity: 0.9;
+    filter: drop-shadow(0 0 12px rgba(34, 211, 238, 0.7));
+}
+
+.auth-card:hover::after {
+    opacity: 0.55;
+}
+
+
+/* =========================================
+   7. RESPONSIVE DESIGN - MOBILE
+   ========================================= */
+
+@media (max-width: 576px) {
+
+    .auth-popup {
+        padding: 20px 12px;
+    }
+
+    .auth-card {
+        padding: 34px 22px;
+        border-radius: 20px;
+    }
+
+    .close-popup {
+        top: 14px;
+        right: 14px;
+
+        width: 32px;
+        height: 32px;
+    }
+
+    .auth-card h1 {
+        font-size: 28px;
+    }
+
+    .login-options {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+}
