@@ -19,6 +19,12 @@
 // -- 1. LOAD THE CURRENT SESSION ------------------------------------------
 session_start();
 
+// -- helpers: redirect() --------------------------------------------------
+// config.php defines redirect(), which logout.php uses on its last line.
+// Forgetting this require is exactly what caused
+// "Call to undefined function redirect()".
+require __DIR__ . '/../database/config.php';
+
 // -- 2. EMPTY THE DATA ----------------------------------------------------
 // Clearing the array alone is not enough: the session would still exist on
 // the server, just with nothing in it.
