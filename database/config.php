@@ -1,6 +1,7 @@
 <?php
 /* ==========================================================================
    GAMEHUB - DATABASE CONNECTION (database/config.php)
+   CREATED BY AI
    --------------------------------------------------------------------------
    WHAT THIS FILE DOES
    It is the ONE place in the whole project that knows how to talk to MySQL.
